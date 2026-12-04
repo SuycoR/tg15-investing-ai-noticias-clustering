@@ -1,48 +1,41 @@
-# CLAUDE.md — EquipoA_ErnestoInvestingAI
+# CLAUDE.md — Investing AI (línea base)
 
-Sistema web integrado **Ernesto Investing AI** (IHC 2026-II, FISI-UNMSM, Equipo A). Entrega: **viernes 20-nov-2026, 16:00** (límite 18:00, hora de Lima).
-
-## Lee esto antes de trabajar (en cada sesión)
-
-1. `docs/ia/HANDOFF.md`: dónde quedó el trabajo y el siguiente paso exacto.
-2. `docs/ia/BITACORA.md`: mensajes desde tu último mensaje.
-3. `docs/plan/PLAN_IMPLEMENTACION.md` y `docs/ia/TABLERO.md`: tus tareas.
-4. `docs/contexto/PLAN_MAESTRO.md`: decisiones D-01 a D-15, requisitos R-*, contrato de datos, arquitectura, diseño, accesibilidad y protocolo. **En la primera sesión, léelo completo.**
-5. `docs/contexto/GUIA_PROFESOR_S13.pdf`: la guía del profesor. Si algo choca con el plan en un punto evaluado, gana la guía; avisa en la bitácora.
+Instrucciones para asistentes de IA y para quien trabaje sobre este repositorio. Es una **línea base** de un sistema web de modelos predictivos bursátiles (clasificación, regresión y optimización de carteras). **Lee primero `README.md`** (qué es, qué se ejecuta en Python y qué en JavaScript, cómo se automatiza) y después `docs/CONTRATO_DATOS.md` (los archivos y campos que unen Python con la interfaz).
 
 ## Reglas no negociables
 
-- **`data/` no se modifica nunca** (ni bytes ni finales de línea). Los datos reales van en `data_real/`, con el mismo esquema.
-- **HTML + CSS + JavaScript puro, sin compilación ni frameworks.** ECharts 5.5.1 por CDN. MediaPipe Tasks Vision 1.2.3 solo bajo demanda, al activar la cámara.
+- **`data/` no se modifica nunca** (ni bytes ni finales de línea): es el escenario fijo de DataLab y una prueba verifica sus huellas. Los datos reales van en `data_real/`, con el mismo esquema, y los escribe solo el pipeline.
+- **HTML + CSS + JavaScript puros, sin compilación ni frameworks.** ECharts 5.5.1 por CDN. MediaPipe Tasks Vision 1.2.3 solo bajo demanda, al activar la cámara.
 - **Un solo `css/styles.css` y un solo `js/common.js`**; no se duplica código entre módulos.
-- **El Modo profesor se abre por defecto** y cumple la guía al pie de la letra. Tiene prioridad sobre el Modo real y sobre la accesibilidad avanzada.
+- **DataLab se abre por defecto.** Su identificador interno es `profesor` (en `modo`, `eia_modo`, nombres de claves i18n y de pruebas): no lo renombres, solo cambia el texto visible en `locales/`.
 - **Clasificación: solo SUBE o BAJA.** Nunca NEUTRO, MANTENER ni HOLD.
 - **Nunca solo color:** palabra + símbolo ▲/▼. Contraste ≥ 4,5:1 en claro y oscuro. Todo con teclado, foco visible, «Saltar al contenido», tabla alternativa por gráfico y sin desborde a 390 px.
 - **Ninguna cifra escrita a mano:** todo se lee de los JSON o se deriva y se declara.
-- **Textos con i18n** (ES-PE / EN-US) y `Intl`; sin concatenar cadenas visibles.
-- **Sin secretos** en el repo.
+- **Textos con i18n** (es-PE y en-US como mínimo) y `Intl`; sin concatenar cadenas visibles.
+- **Sin secretos en el repositorio** (yfinance no necesita clave).
+- **Sin mirar el futuro:** embargo de 30 sesiones y prueba fuera de muestra. Los resultados se publican tal como salgan; no se ajustan para que las carteras «ganen».
+- **Las pruebas se escriben desde la especificación**, no desde el código; nunca se relaja una prueba para que pase.
 - **Comentarios del código en español.**
+- Atribución de Yahoo Finance / yfinance en `meta.json` y en el README; licencia y atribución CC BY 4.0 conservadas.
 
-## Tus rutas (Claude Code)
+## Cómo trabajar
 
-`*.html`, `css/`, `js/`, `locales/`, `assets/`, `tests/unit/`, `docs/plan/`, `docs/CONTRATO_DATOS.md`.
-
-**No edites** las rutas de Codex: `pipeline/`, `data_real/`, `tools/validar_contrato.py`, `tests/e2e|a11y|datos|fixtures/`, `.github/workflows/`, `README.md`, `PROMPTS_USADOS.md`, `docs/informe/`. Tampoco `figma-src/` ni `data/`.
-
-## Protocolo
-
-- Rama `cc/T-xx-descripcion` → PR → merge solo con la CI en verde. Commits con los IDs: `feat(modulo): … [R-…] [T-…]`.
-- Al terminar cada bloque:
-  1. actualiza `docs/ia/HANDOFF.md` y tus filas de `docs/ia/TABLERO.md`;
-  2. agrega un mensaje al final de `docs/ia/BITACORA.md`;
-  3. imprime `📨 MENSAJE PARA CX` si le afecta.
-- Copia **literal** cada prompt que recibas en `docs/ia/prompts/CC.md`.
-- Cambios del contrato de datos: mensaje `CAMBIO-CONTRATO` y esperar `ACK` de Codex.
+- Rama por cambio → pull request → integrar solo con **QA en verde** (`.github/workflows/qa.yml`). El bot de datos escribe directo en `data_real/**` y en ninguna otra ruta.
+- Para agregar un módulo nuevo sigue la sección «Cómo extender el sistema con un módulo nuevo» del README.
+- Cambios del contrato de datos: actualiza `docs/CONTRATO_DATOS.md`, `tools/validar_contrato.py`, el pipeline y las pruebas **en el mismo cambio**.
 
 ## Comandos
 
 ```powershell
-python -m http.server 8000          # http://127.0.0.1:8000
+python -m http.server 8000                       # http://127.0.0.1:8000
+node --test "tests/unit/*.test.mjs"              # pruebas unitarias del sitio
 python tools/validar_contrato.py data --modo profesor
-cd tests; npx playwright test       # cuando exista la suite
+python tools/validar_contrato.py data_real --modo real
+python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python -m pipeline.ejecutar --salida data_real --modo diario
 ```
+
+## Historial del trabajo previo
+
+`docs/ia/` (bitácora, decisiones, tablero y prompts) y `docs/contexto/` (plan maestro y guía del curso) documentan cómo se construyó el sistema de origen. Son referencia histórica; no es obligatorio mantenerlos al día.

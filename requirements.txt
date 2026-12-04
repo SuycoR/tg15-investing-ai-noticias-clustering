@@ -1,0 +1,9 @@
+# Dependencias de Python del pipeline (descarga, modelos, optimización y backtesting).
+# Versiones fijas: son las que usa GitHub Actions (Python 3.12).
+#
+# Instalar en este orden (PyTorch primero, desde el índice de CPU, que es mucho más liviano):
+#   python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+#   python -m pip install -r requirements.txt
+#
+# El contenido real vive en pipeline/requirements.txt y pipeline/requirements-base.txt.
+-r pipeline/requirements.txt
