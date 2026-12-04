@@ -95,7 +95,7 @@ test("las claves que el núcleo compone en tiempo de ejecución existen", () => 
   for (const k of ["estado_fuente", "estado_completo", "estado_borrador", "pseudo_ltr", "pseudo_rtl", "direccion_ltr", "direccion_rtl"]) assert.ok(("config." + k) in es, "config." + k);
 });
 
-test("avisos del Modo profesor: texto literal de la guía (R-CLA-07, R-REG-08, R-OPT-06)", () => {
+test("avisos del Modo DataLab: texto literal de la guía (R-CLA-07, R-REG-08, R-OPT-06)", () => {
   assert.equal(ES.aviso.profesor.clasificacion, "Datos sintéticos · clasificación simulada");
   assert.equal(ES.aviso.profesor.regresion, "Datos sintéticos · pronóstico simulado, no es asesoría de inversión");
   assert.equal(ES.aviso.profesor.optimizador, "NSGA-II y NSGA-III simulados: no se ejecutó ningún algoritmo evolutivo");

@@ -1,5 +1,5 @@
 /* js/workers/optimizador.worker.js — recalcula Markowitz, NSGA-II y NSGA-III fuera del hilo de la interfaz.
-   SOLO para el Modo real con una ventana de estimación personalizada (D-03). En el Modo profesor no se crea nunca
+   SOLO para el Modo real con una ventana de estimación personalizada (D-03). En el Modo DataLab no se crea nunca
    este Worker: las fronteras se leen del JSON (R-OPT-08).
    Worker clásico (importScripts). Protocolo (PLAN_MAESTRO §7.2):
      entrada  {tipo: "calcular", params}

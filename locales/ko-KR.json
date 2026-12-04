@@ -68,8 +68,8 @@
   "shell": {
     "datos": "데이터:",
     "datos_grupo": "데이터 모드",
-    "modo_profesor": "강의 · {fecha}",
-    "modo_profesor_sin_fecha": "강의",
+    "modo_profesor": "DataLab · {fecha}",
+    "modo_profesor_sin_fecha": "DataLab",
     "modo_real": "실제 · Yahoo {fecha}",
     "modo_real_sin_fecha": "실제 · Yahoo",
     "idioma": "언어",

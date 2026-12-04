@@ -9,7 +9,7 @@
   const E = dep("estadistica");
 
   /** Serie del activo para un rango. Si todo el rango cabe en las velas de 03 se dibujan velas; si no, la línea de cierres
-      de 02 (en el Modo profesor solo hay 120 velas, PLAN_MAESTRO §8.3 M1). rango = {sesiones} o {desde, hasta} (ISO). */
+      de 02 (en el Modo DataLab solo hay 120 velas, PLAN_MAESTRO §8.3 M1). rango = {sesiones} o {desde, hasta} (ISO). */
   function serieActivo(c02, c03, ticker, rango) {
     const r = rango || {};
     const f02 = c02.fechas, cierres = c02.cierres[ticker] || [];

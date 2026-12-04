@@ -76,7 +76,7 @@ test("backtesting.html: sin cifras escritas a mano, recálculo deshabilitado y l
   assert.ok(!/\d/.test(visible), "hay dígitos: " + (visible.match(/\S*\d\S*/) || [""])[0]);
   const js = leer("js", "backtesting.js");
   assert.match(js, /0,35/, "comentario sobre la inconsistencia del tope del Agresivo");
-  assert.ok(!/EIA\.trabajo|new Worker/.test(js), "en el Modo profesor no se recalcula");
+  assert.ok(!/EIA\.trabajo|new Worker/.test(js), "en el Modo DataLab no se recalcula");
 });
 
 test("T-26: fechas para terminar un backtesting recalculado (último cierre y fines de mes, del más reciente al más antiguo)", () => {

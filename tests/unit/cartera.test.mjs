@@ -12,7 +12,7 @@ const c10 = dato("10_dashboard_mercado.json"), c11 = dato("11_watchlist_alertas_
 const precio = tk => (c10.find(a => a.ticker === tk) || {}).ultimo;
 const cerca = (a, b, tol, m) => assert.ok(Math.abs(a - b) <= tol, `${m || ""} ${a} vs ${b}`);
 
-test("claves por modo: el Modo profesor conserva eia_port de la base", () => {
+test("claves por modo: el Modo DataLab conserva eia_port de la base", () => {
   assert.equal(C.clave("profesor"), "eia_port"); assert.equal(C.clave("real"), "eia_port_real");
   assert.equal(C.claveOrdenes("profesor"), "eia_ordenes"); assert.equal(C.claveOrdenes("real"), "eia_ordenes_real");
 });

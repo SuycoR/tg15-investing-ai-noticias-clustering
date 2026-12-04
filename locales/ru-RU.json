@@ -68,8 +68,8 @@
   "shell": {
     "datos": "Данные:",
     "datos_grupo": "Режим данных",
-    "modo_profesor": "Курс · {fecha}",
-    "modo_profesor_sin_fecha": "Курс",
+    "modo_profesor": "DataLab · {fecha}",
+    "modo_profesor_sin_fecha": "DataLab",
     "modo_real": "Реальные · Yahoo {fecha}",
     "modo_real_sin_fecha": "Реальные · Yahoo",
     "idioma": "Язык",

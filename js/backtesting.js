@@ -263,7 +263,7 @@ ${x.causas.length ? `<p>${esc(t("backtesting.causas_intro"))}</p><ul>${x.causas.
     const exceden = Object.entries(D.c09.carteras).map(([k, c]) => ({ k, max: pesoMaximo(c) })).filter(x => x.max > D.tope + 1e-9);
     const caja = $("#nota-tope");
     caja.hidden = !exceden.length;
-    // En el Modo profesor es una inconsistencia del material (N-3); en el real, una regla declarada en el método del archivo
+    // En el Modo DataLab es una inconsistencia del material (N-3); en el real, una regla declarada en el método del archivo
     if (exceden.length) caja.textContent = t(EIA.modo() === "real" ? "backtesting.nota_tope_real" : "backtesting.nota_tope", { lista: exceden.map(x => t("backtesting.nota_tope_item", { cartera: EIA.nombre("nivel", x.k), max: pctS(x.max * 100, 0) })).join(", "), tope: pctS(D.tope * 100, 0) });
   }
 
@@ -304,7 +304,7 @@ ${x.causas.length ? `<p>${esc(t("backtesting.causas_intro"))}</p><ul>${x.causas.
 
   function pintar(datos) {
     base = datos;
-    if (recalc && recalc.modo !== EIA.modo()) recalc = null; // al volver al Modo profesor se descarta
+    if (recalc && recalc.modo !== EIA.modo()) recalc = null; // al volver al Modo DataLab se descarta
     D = recalc ? Object.assign({}, datos, { c09: recalc.c09 }) : datos;
     S = series(D.c09);
     // La cartera de la línea de tiempo sale de ?nivel= en cada pintado (Spec W14 G.5.2); uno inexistente avisa con salida

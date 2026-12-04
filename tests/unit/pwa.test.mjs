@@ -36,7 +36,7 @@ test("Cada página enlaza el manifiesto, el color del tema y el ícono de iOS", 
   }
 });
 
-test("Service worker: el cascarón trae todas las páginas, el código, los idiomas base y los datos del Modo profesor", () => {
+test("Service worker: el cascarón trae todas las páginas, el código, los idiomas base y los datos del Modo DataLab", () => {
   const paginas = lista("PAGINAS"), codigo = lista("CODIGO"), recursos = lista("RECURSOS");
   assert.deepEqual([...paginas].sort(), [...PAGINAS_SITIO, "404.html"].sort());
   for (const r of [...codigo, ...recursos]) assert.ok(existe(r), r);

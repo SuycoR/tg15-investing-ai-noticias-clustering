@@ -1,7 +1,7 @@
 /* js/lib/backtest.js — backtesting walk-forward mensual con el mismo método que declara el profesor en 09.metodo:
    rebalanceo cada 21 sesiones, ventana de estimación de 126, filtro de momentum a 63, comisión de 5 pb sobre el turnover
    y sin mirar el futuro (cada decisión usa solo cierres anteriores). Devuelve el esquema de 09 (docs/CONTRATO_DATOS.md).
-   Solo se usa en el Modo real con periodo personalizado; en el Modo profesor el backtesting se LEE del JSON.
+   Solo se usa en el Modo real con periodo personalizado; en el Modo DataLab el backtesting se LEE del JSON.
    Lógica pura, sin DOM. Formato dual: EIALib.backtest y module.exports. */
 (function (global) {
   "use strict";

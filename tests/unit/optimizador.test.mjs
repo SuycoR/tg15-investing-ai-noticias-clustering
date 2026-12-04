@@ -63,7 +63,7 @@ test("pesos ordenados de mayor a menor", () => {
   assert.equal(w.length, Object.keys(c07.nsga2_elegibles[0].pesos).length);
 });
 
-test("optimizador.html: sin cifras escritas a mano, contenedores E2E y recálculo deshabilitado en el Modo profesor", () => {
+test("optimizador.html: sin cifras escritas a mano, contenedores E2E y recálculo deshabilitado en el Modo DataLab", () => {
   const h = leer("optimizador.html");
   for (const id of ["ficha", "ver-markowitz", "ver-nsga2", "ver-nsga3", "curva", "grafico", "composicion", "explicacion", "elegibles", "recalcular", "corte-real"]) assert.ok(h.includes(`id="${id}"`), "falta #" + id);
   assert.match(h, /id="recalcular" disabled/, "R-OPT-08");

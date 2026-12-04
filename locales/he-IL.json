@@ -68,8 +68,8 @@
   "shell": {
     "datos": "נתונים:",
     "datos_grupo": "מצב נתונים",
-    "modo_profesor": "קורס · {fecha}",
-    "modo_profesor_sin_fecha": "קורס",
+    "modo_profesor": "DataLab · {fecha}",
+    "modo_profesor_sin_fecha": "DataLab",
     "modo_real": "אמיתי · Yahoo {fecha}",
     "modo_real_sin_fecha": "אמיתי · Yahoo",
     "idioma": "שפה",

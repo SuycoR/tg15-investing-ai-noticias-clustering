@@ -1,7 +1,7 @@
 /* js/lib/markowitz.js — frontera eficiente de Markowitz con tope por activo y sin posiciones cortas.
    Método: para cada γ ≥ 0 se minimiza ½·wᵀΣw − γ·μᵀw sobre { 0 ≤ w ≤ tope, Σw = 1 } con un algoritmo de pares exacto
    (problema convexo: converge al óptimo). El retorno crece con γ, así que cada retorno objetivo se alcanza por bisección.
-   Solo se usa en el Modo real con rango personalizado (PLAN_MAESTRO §7); en el Modo profesor las fronteras se LEEN del JSON.
+   Solo se usa en el Modo real con rango personalizado (PLAN_MAESTRO §7); en el Modo DataLab las fronteras se LEEN del JSON.
    Lógica pura, sin DOM. Formato dual: EIALib.markowitz y module.exports. */
 (function (global) {
   "use strict";

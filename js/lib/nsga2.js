@@ -1,7 +1,7 @@
 /* js/lib/nsga2.js — NSGA-II (Deb et al., 2002) para carteras: minimiza (−retorno, volatilidad).
    Ordenamiento rápido no dominado, distancia de apiñamiento (crowding), torneo binario, cruce SBX, mutación polinómica
    y reparación de cada individuo por proyección al símplex con tope (simplex.js).
-   Solo se usa en el Modo real con rango personalizado; en el Modo profesor los frentes se LEEN del JSON (R-OPT-08).
+   Solo se usa en el Modo real con rango personalizado; en el Modo DataLab los frentes se LEEN del JSON (R-OPT-08).
    Lógica pura, sin DOM. Formato dual: EIALib.nsga2 y module.exports. */
 (function (global) {
   "use strict";

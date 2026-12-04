@@ -1,7 +1,7 @@
 /* js/lib/nsga3.js — NSGA-III (Deb y Jain, 2014) para carteras con 3 objetivos: −retorno, volatilidad y CVaR 95 %.
    Direcciones de referencia de Das-Dennis, normalización (punto ideal, puntos extremos por ASF e interceptos),
    asociación a la referencia más cercana y selección por nichos. Reutiliza los operadores de nsga2.js.
-   Solo se usa en el Modo real con rango personalizado; en el Modo profesor los frentes se LEEN del JSON (R-OPT-08).
+   Solo se usa en el Modo real con rango personalizado; en el Modo DataLab los frentes se LEEN del JSON (R-OPT-08).
    Lógica pura, sin DOM. Formato dual: EIALib.nsga3 y module.exports. */
 (function (global) {
   "use strict";

@@ -68,8 +68,8 @@
   "shell": {
     "datos": "डेटा:",
     "datos_grupo": "डेटा मोड",
-    "modo_profesor": "पाठ्यक्रम · {fecha}",
-    "modo_profesor_sin_fecha": "पाठ्यक्रम",
+    "modo_profesor": "DataLab · {fecha}",
+    "modo_profesor_sin_fecha": "DataLab",
     "modo_real": "वास्तविक · Yahoo {fecha}",
     "modo_real_sin_fecha": "वास्तविक · Yahoo",
     "idioma": "भाषा",

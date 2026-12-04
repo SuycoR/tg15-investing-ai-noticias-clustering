@@ -792,7 +792,7 @@
 
   /* ───────────── Cartera de Trading (la usan Trading, Leaderboard y «Llevar a Trading») ─────────────
      Cartera = {efectivo, posiciones: [{ticker, cantidad, costo}]}; costo = precio medio de compra.
-     Se guarda en eia_port (Modo profesor, clave de la base) o eia_port_real; las órdenes, en eia_ordenes(_real).
+     Se guarda en eia_port (Modo DataLab, clave de la base) o eia_port_real; las órdenes, en eia_ordenes(_real).
      Las funciones de cálculo son puras (se prueban en Node); leer y guardar usan el estado del navegador. */
   EIA.cartera = {
     clave: modo => ((modo || EIA.modo()) === "real" ? "eia_port_real" : "eia_port"),
@@ -1394,7 +1394,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     q.focus();
   };
 
-  /* ───────────── Recorrido guiado: no se abre solo (Modo profesor y pruebas); se ofrece una vez en el Dashboard ───────────── */
+  /* ───────────── Recorrido guiado: no se abre solo (Modo DataLab y pruebas); se ofrece una vez en el Dashboard ───────────── */
   const PASOS_TOUR = [
     ["#lateral .lat-nav, #btn-modulos", "tour_1"], ["#btn-buscar", "tour_2"], ["#ctl-modo", "tour_3"],
     [".ficha-ia, main h1", "tour_4"], ["#btn-a11y", "tour_5"], ["#btn-cuenta", "tour_6"]
@@ -1955,7 +1955,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
     return el;
   };
 
-  /** Estado de error del módulo. Con datos reales ausentes ofrece volver al Modo profesor (no cambia solo). */
+  /** Estado de error del módulo. Con datos reales ausentes ofrece volver al Modo DataLab (no cambia solo). */
   EIA.ui.error = function (e) {
     const main = $("main"); if (!main) return;
     $$(".estado-error", main).forEach(n => n.remove());
@@ -2030,7 +2030,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
   };
 
   /** Recálculo en el navegador (D-03; solo Modo real): selector, botón, progreso, Cancelar y «Volver a los datos del archivo».
-      En el Modo profesor solo explica que no se recalcula y deja #recalcular deshabilitado (R-OPT-08). Se monta sobre la
+      En el Modo DataLab solo explica que no se recalcula y deja #recalcular deshabilitado (R-OPT-08). Se monta sobre la
       sección: conserva su <h2> y reemplaza lo demás. cfg = {modulo (prefijo i18n), opciones:[[valor, texto]], valor,
       activo (texto del resultado vigente o null), calcular(valor) → Promise<{worker, params}>, alResultado(datos, valor), alVolver()} */
   EIA.ui.recalculo = function (seccion, cfg) {

@@ -85,7 +85,7 @@ test("T-26: con modelos peores que «el precio no cambia» (datos reales), el ra
   assert.ok(r.mejora[0] < 0, "el rango completo sigue disponible para «hasta {peor}»");
   otro.modelos.forEach(m => { m.mejora_vs_persistencia_pct = -2; });
   assert.equal(R.resumen(otro).mejoraPositiva, null, "si ninguno mejora no hay rango positivo");
-  assert.equal(R.resumen(c06).mejoran, R.resumen(c06).modelos, "en el Modo profesor mejoran los 18");
+  assert.equal(R.resumen(c06).mejoran, R.resumen(c06).modelos, "en el Modo DataLab mejoran los 18");
 });
 
 test("P08 H-01 (#28): la historia de un corte antiguo termina en el corte (sin mezclar con la actual)", () => {

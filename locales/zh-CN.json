@@ -68,8 +68,8 @@
   "shell": {
     "datos": "数据：",
     "datos_grupo": "数据模式",
-    "modo_profesor": "课程 · {fecha}",
-    "modo_profesor_sin_fecha": "课程",
+    "modo_profesor": "DataLab · {fecha}",
+    "modo_profesor_sin_fecha": "DataLab",
     "modo_real": "真实 · Yahoo {fecha}",
     "modo_real_sin_fecha": "真实 · Yahoo",
     "idioma": "语言",

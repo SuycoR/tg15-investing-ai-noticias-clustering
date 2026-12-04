@@ -68,8 +68,8 @@
   "shell": {
     "datos": "Dados:",
     "datos_grupo": "Modo de dados",
-    "modo_profesor": "Professor · {fecha}",
-    "modo_profesor_sin_fecha": "Professor",
+    "modo_profesor": "DataLab · {fecha}",
+    "modo_profesor_sin_fecha": "DataLab",
     "modo_real": "Reais · Yahoo {fecha}",
     "modo_real_sin_fecha": "Reais · Yahoo",
     "idioma": "Idioma",

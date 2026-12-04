@@ -1,5 +1,5 @@
 /* js/workers/backtest.worker.js — recalcula el backtesting walk-forward fuera del hilo de la interfaz.
-   SOLO para el Modo real con un periodo personalizado (D-03); en el Modo profesor el backtesting se lee del JSON.
+   SOLO para el Modo real con un periodo personalizado (D-03); en el Modo DataLab el backtesting se lee del JSON.
    Worker clásico (importScripts). Mismo protocolo que optimizador.worker.js:
      entrada  {tipo: "calcular", params}
      salida   {tipo: "progreso", pct} · {tipo: "resultado", datos} (esquema de 09) · {tipo: "error", mensaje} */

@@ -68,8 +68,8 @@
   "shell": {
     "datos": "البيانات:",
     "datos_grupo": "وضع البيانات",
-    "modo_profesor": "الأستاذ · {fecha}",
-    "modo_profesor_sin_fecha": "الأستاذ",
+    "modo_profesor": "DataLab · {fecha}",
+    "modo_profesor_sin_fecha": "DataLab",
     "modo_real": "حقيقية · Yahoo {fecha}",
     "modo_real_sin_fecha": "حقيقية · Yahoo",
     "idioma": "اللغة",
