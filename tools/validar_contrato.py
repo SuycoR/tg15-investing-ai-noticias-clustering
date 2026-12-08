@@ -24,9 +24,73 @@ def finitos(x):
         for v in x:finitos(v)
     elif isinstance(x,(int,float)): exigir(np.isfinite(x),'Número no finito')
 
+# Contratos del Tema 15 (opcionales): comparten prefijo 11, 12 y 13 con los archivos de la línea base, por eso
+# se identifican por nombre exacto y no entran en el conteo de «un archivo por número» de cargar().
+NUEVOS={'noticias':'11_noticias_calidad.json','texto':'12_senal_texto.json','clustering':'13_clustering_carteras.json'}
+ESTADOS_FUENTE={'ok','falla','omitida'}
+METRICAS_CLUSTERING=['enc','peso_mayor_grupo','peso_2_mayores_grupos','razon_diversificacion','correlacion_media_ponderada','cofenetica','silueta']
+CORTES_DENDROGRAMA=[0.3,0.5,0.7]
+
 def cargar(ruta,n):
-    files=list(ruta.glob(f'{n:02d}_*.json'));exigir(len(files)==1,f'Archivo {n:02d} ausente o duplicado')
+    files=[f for f in ruta.glob(f'{n:02d}_*.json') if f.name not in NUEVOS.values()]
+    exigir(len(files)==1,f'Archivo {n:02d} ausente o duplicado')
     return json.loads(files[0].read_text(encoding='utf-8'))
+
+def _prop(x,lo=0,hi=1):
+    return isinstance(x,(int,float)) and not isinstance(x,bool) and lo<=x<=hi
+
+def validar_noticias(d,ts):
+    """11_noticias_calidad.json: fuentes, deduplicación y calidad por activo (Misión 1)."""
+    exigir(isinstance(d,dict) and d.get('umbral_baja_confianza')==20,'11 umbral baja confianza')
+    f=d['fuentes'];exigir(len(f)>=1 and len({x['id'] for x in f})==len(f),'11 fuentes repetidas')
+    exigir(all(x['estado'] in ESTADOS_FUENTE and x['docs']>=0 and x.get('licencia') and x.get('robots_txt') is not None for x in f),'11 fuente inválida')
+    exigir(all(x['estado']!='falla' or x.get('detalle') for x in f),'11 toda falla se registra con su detalle')
+    dd=d['deduplicacion'];exigir(dd['umbral_coseno']==0.9 and dd['documentos_brutos']>=dd['tras_titulo_normalizado']>=dd['tras_coseno']>=0,'11 deduplicación')
+    a=d['activos'];exigir([x['ticker'] for x in a]==ts,'11 activos')
+    for x in a:
+        exigir(x['documentos']>=0 and x['fuentes']>=0 and _prop(x['pct_repeticion'],0,100) and _prop(x['pct_ultimos_7d'],0,100),'11 métricas por activo')
+        exigir(x['baja_confianza']==(x['documentos']<20),'11 baja confianza = menos de 20 documentos')
+    exigir(d.get('aviso'),'11 aviso educativo')
+
+def validar_texto(d,ts):
+    """12_senal_texto.json: motores, señal por activo con encogimiento y validación (Misión 2)."""
+    exigir(d.get('semilla')==2026,'12 semilla global 2026')
+    m=d['motores'];exigir(len(m)>=5 and len({x['id'] for x in m})==len(m),'12 al menos cinco motores distintos')
+    exigir(all(_prop(x['cobertura']) and _prop(x['exactitud_balanceada']) and x['tiempo_s']>=0 for x in m),'12 métricas de motores')
+    exigir(_prop(d['tasa_base']),'12 tasa base')
+    s=d['senal'];exigir([x['ticker'] for x in s]==ts,'12 señal por activo')
+    med=d['mediana_universo']
+    for x in s:
+        exigir(all(_prop(x[k]) for k in ['prob_texto','prob_k3','prob_k30']),'12 probabilidades')
+        for p,l in [('prob_texto','lado'),('prob_k3','lado_k3'),('prob_k30','lado_k30')]:
+            exigir(x[l]==('SUBE' if x[p]>=med else 'BAJA'),'12 lado respecto de la mediana')
+    v=d['validacion'];lo,hi=v['auc_ic95']
+    exigir(_prop(v['auc']) and _prop(lo) and _prop(hi) and lo<=v['auc']<=hi,'12 AUC dentro de su IC 95 %')
+    exigir(_prop(v['auc_sin_palabras_activo']) and len(v['calibracion'])>=2,'12 ablación y calibración')
+    exigir(isinstance(d['dias_historial_prospectivo'],int) and d['dias_historial_prospectivo']>=0,'12 días de historial prospectivo')
+    exigir(d.get('aviso_validacion_prospectiva'),'12 declara que no hay validación prospectiva')
+
+def validar_clustering(d,ts):
+    """13_clustering_carteras.json: reporte exportado por clustering_carteras.html (Misión 4)."""
+    exigir(d['cortes']==CORTES_DENDROGRAMA,'13 cortes 0,3 / 0,5 / 0,7')
+    c=d['carteras'];exigir(len(c)>=5 and len({x['id'] for x in c})==len(c),'13 al menos cinco carteras')
+    exigir(any(x['id']=='uniforme_26' for x in c),'13 quinta cartera 1/N')
+    for x in c:
+        w=x['pesos'];exigir(set(w)<=set(ts) and all(_prop(v) for v in w.values()) and abs(sum(w.values())-1)<=1e-6,'13 pesos')
+        mt=x['metricas'];exigir(all(k in mt and np.isfinite(mt[k]) for k in METRICAS_CLUSTERING),'13 métricas completas')
+        exigir(mt['enc']>=1 and _prop(mt['peso_mayor_grupo']) and mt['peso_mayor_grupo']<=mt['peso_2_mayores_grupos']<=1+1e-9,'13 pesos de grupos')
+        exigir(_prop(mt['silueta'],-1,1) and _prop(mt['cofenetica'],-1,1) and all(k in x['lectura'] for k in METRICAS_CLUSTERING),'13 lectura de cada métrica')
+        exigir(set(x['grupos'])=={str(k) for k in CORTES_DENDROGRAMA},'13 grupos por corte')
+    exigir(d.get('aviso'),'13 aviso educativo')
+
+def validar_nuevos(ruta,ts):
+    """Valida los contratos del Tema 15 que existan; ninguno es obligatorio para publicar la línea base."""
+    hechos=[]
+    for clave,fn in [('noticias',validar_noticias),('texto',validar_texto),('clustering',validar_clustering)]:
+        f=ruta/NUEVOS[clave]
+        if f.exists():
+            d=json.loads(f.read_text(encoding='utf-8'));finitos(d);fn(d,ts);hechos.append(f.name)
+    return hechos
 
 def validar_predicciones(d,ts,corte,modo):
     for n,nombres in [(5,CLAS+DL),(6,REG+DL)]:
@@ -251,7 +315,8 @@ def validar(ruta,modo='real'):
         exigir(all(m['n_prueba']==252*26 for m in d[5]['modelos']+d[6]['modelos']),'n_prueba real')
         exigir(all(a.get('ficticio') is True for a in d[12]),'Liga ficticia')
         exigir(sum(p.stat().st_size for p in ruta.rglob('*.json'))<=15_000_000,'Presupuesto 15 MB')
-    return {'modo':modo,'tickers':26,'archivos':13,'corte':corte,'R_REG_09_literal_incumple':literal}
+    nuevos=validar_nuevos(ruta,ts)
+    return {'modo':modo,'tickers':26,'archivos':13,'corte':corte,'R_REG_09_literal_incumple':literal,'nuevos_tema15':nuevos}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('ruta',type=Path);p.add_argument('--modo',choices=['real','profesor'],required=True);a=p.parse_args()

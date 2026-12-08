@@ -232,3 +232,17 @@ Las peticiones a `data_real/` llevan `?v=<meta.generado_en>` para esquivar la ca
 | **C-02** | 1.0.0 | 2026-11-16 | 1/N = rebalanceo **diario** sin comisión (I-10), en lugar del «mensual» de PLAN_MAESTRO §6.3 | **aceptado** (ACK de CX, MSG-20261117-0150; error máximo 0,00049) |
 | — | 1.0.0 | 2026-11-17 | Aclaración editorial (CC-O): I-03b ya no llama «equivalente» a la cota ampliada; N-1 declara que R-REG-09 literal sigue incumpliéndose; §7 describe la publicación parcial. Sin cambio de esquema | vigente |
 | — | 1.0.0 | 2026-11-17 | Aclaración editorial (CC-O) sobre `cortes/index.json`, según lo que publicó CX en el PR #22: `ultimo` no está en `cortes[]` y `cortes[]` va en orden ascendente. Sin cambio de esquema | vigente |
+| **T15-01** | 1.0.0 | 2026-12-08 | Tres archivos **opcionales** del Tema 15 (§10), identificados por nombre exacto porque comparten prefijo con 11, 12 y 13 de la línea base. `cargar()` los excluye del conteo «un archivo por número». Sin cambio de los 13 archivos existentes | vigente |
+
+## 10. Archivos del Tema 15 (opcionales, en `data_real/`)
+
+Se validan solo si existen (`tools/validar_contrato.py`, función `validar_nuevos`). Los escribe el pipeline o, en el caso del 13, se exporta desde `clustering_carteras.html`. Aplican las reglas generales: números finitos, semilla global 2026 y aviso educativo.
+
+### 11_noticias_calidad.json (Misión 1)
+`umbral_baja_confianza` (20), `fuentes[]` (`id`, `estado` ok/falla/omitida, `docs`, `licencia`, `robots_txt`, `detalle` obligatorio si falla), `deduplicacion` (`umbral_coseno` 0,9; `documentos_brutos` ≥ `tras_titulo_normalizado` ≥ `tras_coseno`), `activos[]` en el orden canónico de los 26 (`documentos`, `fuentes`, `pct_repeticion` y `pct_ultimos_7d` en 0–100, `baja_confianza` = documentos < 20) y `aviso`.
+
+### 12_senal_texto.json (Misión 2)
+`semilla` (2026), `motores[]` (≥ 5: `id`, `cobertura`, `exactitud_balanceada`, `tiempo_s`), `tasa_base`, `mediana_universo`, `senal[]` en orden canónico (`prob_texto`, `prob_k3`, `prob_k30` en 0–1 y su `lado` SUBE/BAJA frente a la mediana), `validacion` (`auc` dentro de `auc_ic95`, `auc_sin_palabras_activo`, `calibracion[]`), `dias_historial_prospectivo` y `aviso_validacion_prospectiva`.
+
+### 13_clustering_carteras.json (Misión 4)
+`cortes` = [0,3, 0,5, 0,7], `carteras[]` (≥ 5, incluida `uniforme_26`): `pesos` que suman 1, `metricas` (`enc`, `peso_mayor_grupo`, `peso_2_mayores_grupos`, `razon_diversificacion`, `correlacion_media_ponderada`, `cofenetica`, `silueta`), `lectura` de cada métrica y `grupos` por corte; más `aviso`.
