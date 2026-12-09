@@ -3,7 +3,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pipeline.cortes import lista_cortes, reutilizar_cortes
+import os
+import time
+
+from pipeline.cortes import ejecutar_cortes, lista_cortes, reutilizar_cortes
 
 FECHAS = ["2025-11-28", "2025-12-15", "2025-12-31", "2026-01-30", "2026-02-27", "2026-03-31", "2026-04-30",
           "2026-05-29", "2026-06-30", "2026-07-31", "2026-08-31", "2026-09-30", "2026-10-30",
@@ -36,6 +39,31 @@ class Cortes(unittest.TestCase):
             (salida / "cortes" / "2026-11-30").mkdir(parents=True)
             staging.mkdir()
             self.assertEqual(reutilizar_cortes(salida, staging, ["2026-11-30"]), ["2026-11-30"])
+
+
+def _suma(base, fecha, extra):
+    return f"{base}:{fecha}:{extra}:{os.getpid()}"
+
+
+def _colgada(fecha):
+    time.sleep(600)  # simula el bloqueo observado en Actions
+
+
+class EjecutarCortes(unittest.TestCase):
+    def test_un_solo_corte_corre_en_el_mismo_proceso(self):
+        r = ejecutar_cortes(["2026-11-30"], _suma, ("b",), ("x",))
+        self.assertEqual(r["2026-11-30"], f"b:2026-11-30:x:{os.getpid()}")
+
+    def test_varios_cortes_corren_en_hijos_con_spawn(self):
+        r = ejecutar_cortes(["2026-10-30", "2026-11-30"], _suma, ("b",), ("x",), limite_s=120)
+        self.assertEqual(sorted(r), ["2026-10-30", "2026-11-30"])
+        self.assertTrue(all(not v.endswith(str(os.getpid())) for v in r.values()))
+
+    def test_un_bloqueo_falla_con_error_claro_y_no_cuelga(self):
+        inicio = time.monotonic()
+        with self.assertRaisesRegex(RuntimeError, "posible bloqueo"):
+            ejecutar_cortes(["2026-10-30", "2026-11-30"], _colgada, (), (), procesos=2, limite_s=3)
+        self.assertLess(time.monotonic() - inicio, 60)
 
 
 if __name__ == "__main__":

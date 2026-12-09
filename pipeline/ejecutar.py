@@ -1,6 +1,5 @@
 """Pipeline reproducible: descarga, 36 modelos, optimización, backtest y publicación validada."""
 import argparse
-from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime, timezone
 import hashlib
 from importlib.metadata import version
@@ -14,7 +13,7 @@ import time
 import numpy as np
 from .descarga import descargar
 from .externos import conservar_externos
-from .cortes import lista_cortes,reutilizar_cortes
+from .cortes import lista_cortes,reutilizar_cortes,ejecutar_cortes
 from .descarga_cierres import ROOT,CACHE,FUENTE,corte_cerrado
 from .variables import construir
 from .modelos import entrenar
@@ -75,14 +74,10 @@ def ejecutar(salida,corte=None,modo='completo',epocas=3):
         cortes=lista_cortes(fechas(panel.index))
         # incremental: reutiliza los cortes ya publicados y solo genera los que faltan.
         pendientes=reutilizar_cortes(salida,staging,cortes) if modo=='incremental' else cortes
-        # Cortes independientes; dos procesos CPU, cuatro hilos por modelo.
-        with ProcessPoolExecutor(max_workers=2) as pool:
-            trabajos={pool.submit(generar,u,datos,panel,fecha,epocas):fecha for fecha in pendientes}
-            for trabajo in as_completed(trabajos):
-                fecha=trabajos[trabajo];hist,ha=trabajo.result()
-                for n in ['05','06','07','08']:escribir(staging/'cortes'/fecha/ARCHIVOS[n],hist[n])
-                escribir(staging/'cortes'/fecha/'auditoria.json',adjuntar_precios_validacion(ha,panel,fecha))
-                print('CORTE HISTÓRICO LISTO '+fecha,flush=True)
+        # Cortes independientes: dos procesos (spawn), con límite de tiempo y sin pool si queda uno solo.
+        for fecha,(hist,ha) in ejecutar_cortes(pendientes,generar,(u,datos,panel),(epocas,)).items():
+            for n in ['05','06','07','08']:escribir(staging/'cortes'/fecha/ARCHIVOS[n],hist[n])
+            escribir(staging/'cortes'/fecha/'auditoria.json',adjuntar_precios_validacion(ha,panel,fecha))
     elif (staging/'cortes/index.json').exists():cortes=json.loads((staging/'cortes/index.json').read_text())['cortes']
     escribir(staging/'cortes/index.json',{'ultimo':corte,'cortes':cortes})
     reloj=datetime.now(timezone.utc)

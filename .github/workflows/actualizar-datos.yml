@@ -21,7 +21,8 @@ jobs:
       contents: write
       pages: write
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    # completo/cortes reentrenan 12 cortes; diario e incremental terminan en menos de una hora (límite corto = fallo rápido).
+    timeout-minutes: ${{ (inputs.modo == 'completo' || inputs.modo == 'cortes') && 240 || 90 }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
