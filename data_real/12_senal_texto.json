@@ -1,0 +1,368 @@
+{
+  "version_contrato": 1,
+  "generado_en": "2026-12-09T01:00:34.758341+00:00",
+  "semilla": 2026,
+  "mensajes_etiquetados": 1676,
+  "tasa_base": 0.7297,
+  "motores": [
+    {
+      "id": "vader",
+      "nombre": "VADER",
+      "nota": "léxico para redes sociales",
+      "cobertura": 0.6325,
+      "exactitud_balanceada": 0.6313,
+      "tiempo_s": 2.59
+    },
+    {
+      "id": "loughran_mcdonald",
+      "nombre": "Loughran-McDonald",
+      "nota": "diccionario financiero",
+      "cobertura": 0.3198,
+      "exactitud_balanceada": 0.6317,
+      "tiempo_s": 10.88
+    },
+    {
+      "id": "finbert",
+      "nombre": "FinBERT",
+      "nota": "modelo ProsusAI/finbert",
+      "cobertura": 0.2733,
+      "exactitud_balanceada": 0.7522,
+      "tiempo_s": 667.36
+    },
+    {
+      "id": "roberta_twitter",
+      "nombre": "RoBERTa-Twitter",
+      "nota": "modelo cardiffnlp, entrenado con tuits",
+      "cobertura": 0.577,
+      "exactitud_balanceada": 0.7623,
+      "tiempo_s": 622.91
+    },
+    {
+      "id": "tfidf_logistica",
+      "nombre": "TF-IDF + logística (nuevo)",
+      "nota": "motor propio del grupo, fuera de pliegue",
+      "cobertura": 1.0,
+      "exactitud_balanceada": 0.7332,
+      "tiempo_s": 1.19
+    }
+  ],
+  "motores_omitidos": [
+    {
+      "id": "llm_libre",
+      "nombre": "LLM libre",
+      "motivo": "No hay servicio de modelo de lenguaje local (Ollama no responde en el puerto 11434) ni clave de API; no se simula."
+    }
+  ],
+  "mediana_universo": 0.573,
+  "senal": [
+    {
+      "ticker": "AAPL",
+      "mensajes": 169,
+      "prob_texto": 0.5047,
+      "prob_k3": 0.5062,
+      "prob_k30": 0.5184,
+      "lado": "BAJA",
+      "lado_k3": "BAJA",
+      "lado_k30": "BAJA"
+    },
+    {
+      "ticker": "MSFT",
+      "mensajes": 149,
+      "prob_texto": 0.5493,
+      "prob_k3": 0.5502,
+      "prob_k30": 0.557,
+      "lado": "BAJA",
+      "lado_k3": "BAJA",
+      "lado_k30": "BAJA"
+    },
+    {
+      "ticker": "GOOGL",
+      "mensajes": 183,
+      "prob_texto": 0.5313,
+      "prob_k3": 0.5323,
+      "prob_k30": 0.5404,
+      "lado": "BAJA",
+      "lado_k3": "BAJA",
+      "lado_k30": "BAJA"
+    },
+    {
+      "ticker": "AMZN",
+      "mensajes": 189,
+      "prob_texto": 0.5661,
+      "prob_k3": 0.5665,
+      "prob_k30": 0.5701,
+      "lado": "BAJA",
+      "lado_k3": "BAJA",
+      "lado_k30": "BAJA"
+    },
+    {
+      "ticker": "NVDA",
+      "mensajes": 195,
+      "prob_texto": 0.4901,
+      "prob_k3": 0.4917,
+      "prob_k30": 0.5042,
+      "lado": "BAJA",
+      "lado_k3": "BAJA",
+      "lado_k30": "BAJA"
+    },
+    {
+      "ticker": "META",
+      "mensajes": 168,
+      "prob_texto": 0.6186,
+      "prob_k3": 0.6181,
+      "prob_k30": 0.6151,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "TSLA",
+      "mensajes": 204,
+      "prob_texto": 0.4857,
+      "prob_k3": 0.4873,
+      "prob_k30": 0.4997,
+      "lado": "BAJA",
+      "lado_k3": "BAJA",
+      "lado_k30": "BAJA"
+    },
+    {
+      "ticker": "BVN",
+      "mensajes": 40,
+      "prob_texto": 0.7263,
+      "prob_k3": 0.7172,
+      "prob_k30": 0.6702,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "FSM",
+      "mensajes": 162,
+      "prob_texto": 0.6975,
+      "prob_k3": 0.6956,
+      "prob_k30": 0.6815,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "SCCO",
+      "mensajes": 123,
+      "prob_texto": 0.7256,
+      "prob_k3": 0.7225,
+      "prob_k30": 0.7001,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "BHP",
+      "mensajes": 117,
+      "prob_texto": 0.6647,
+      "prob_k3": 0.663,
+      "prob_k30": 0.6506,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "B",
+      "mensajes": 97,
+      "prob_texto": 0.6524,
+      "prob_k3": 0.6507,
+      "prob_k30": 0.639,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "XLK",
+      "mensajes": 88,
+      "prob_texto": 0.5694,
+      "prob_k3": 0.5703,
+      "prob_k30": 0.576,
+      "lado": "BAJA",
+      "lado_k3": "BAJA",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "XLF",
+      "mensajes": 108,
+      "prob_texto": 0.512,
+      "prob_k3": 0.5142,
+      "prob_k30": 0.5301,
+      "lado": "BAJA",
+      "lado_k3": "BAJA",
+      "lado_k30": "BAJA"
+    },
+    {
+      "ticker": "XLE",
+      "mensajes": 95,
+      "prob_texto": 0.5717,
+      "prob_k3": 0.5725,
+      "prob_k30": 0.5774,
+      "lado": "BAJA",
+      "lado_k3": "BAJA",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "XLV",
+      "mensajes": 123,
+      "prob_texto": 0.7176,
+      "prob_k3": 0.7147,
+      "prob_k30": 0.6937,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "XLY",
+      "mensajes": 59,
+      "prob_texto": 0.5724,
+      "prob_k3": 0.5735,
+      "prob_k30": 0.5802,
+      "lado": "BAJA",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "XLP",
+      "mensajes": 52,
+      "prob_texto": 0.5654,
+      "prob_k3": 0.5671,
+      "prob_k30": 0.5764,
+      "lado": "BAJA",
+      "lado_k3": "BAJA",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "XLI",
+      "mensajes": 78,
+      "prob_texto": 0.7029,
+      "prob_k3": 0.6989,
+      "prob_k30": 0.6731,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "XLU",
+      "mensajes": 103,
+      "prob_texto": 0.7454,
+      "prob_k3": 0.7412,
+      "prob_k30": 0.7116,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "XLB",
+      "mensajes": 62,
+      "prob_texto": 0.6733,
+      "prob_k3": 0.6697,
+      "prob_k30": 0.6479,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "XLRE",
+      "mensajes": 53,
+      "prob_texto": 0.6412,
+      "prob_k3": 0.6388,
+      "prob_k30": 0.6247,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "XLC",
+      "mensajes": 52,
+      "prob_texto": 0.6685,
+      "prob_k3": 0.6645,
+      "prob_k30": 0.6418,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    },
+    {
+      "ticker": "SPY",
+      "mensajes": 112,
+      "prob_texto": 0.3818,
+      "prob_k3": 0.3874,
+      "prob_k30": 0.4269,
+      "lado": "BAJA",
+      "lado_k3": "BAJA",
+      "lado_k30": "BAJA"
+    },
+    {
+      "ticker": "QQQ",
+      "mensajes": 84,
+      "prob_texto": 0.3756,
+      "prob_k3": 0.3832,
+      "prob_k30": 0.4335,
+      "lado": "BAJA",
+      "lado_k3": "BAJA",
+      "lado_k30": "BAJA"
+    },
+    {
+      "ticker": "EPU",
+      "mensajes": 35,
+      "prob_texto": 0.5735,
+      "prob_k3": 0.5753,
+      "prob_k30": 0.5837,
+      "lado": "SUBE",
+      "lado_k3": "SUBE",
+      "lado_k30": "SUBE"
+    }
+  ],
+  "validacion": {
+    "auc": 0.6371,
+    "auc_ic95": [
+      0.5875,
+      0.6857
+    ],
+    "remuestras_bootstrap": 2000,
+    "auc_sin_palabras_activo": 0.6458,
+    "calibracion": [
+      {
+        "bin": 0,
+        "n": 101,
+        "media_pred": 0.3374558143333122,
+        "frec_obs": 0.38613861386138615
+      },
+      {
+        "bin": 1,
+        "n": 101,
+        "media_pred": 0.4539013712247483,
+        "frec_obs": 0.4752475247524752
+      },
+      {
+        "bin": 2,
+        "n": 101,
+        "media_pred": 0.5171399494066625,
+        "frec_obs": 0.5247524752475248
+      },
+      {
+        "bin": 3,
+        "n": 100,
+        "media_pred": 0.5795079947804004,
+        "frec_obs": 0.64
+      },
+      {
+        "bin": 4,
+        "n": 100,
+        "media_pred": 0.6644355825185628,
+        "frec_obs": 0.71
+      }
+    ],
+    "mensajes_entrenamiento": 1173,
+    "mensajes_prueba": 503,
+    "tasa_base_entrenamiento": 0.8082,
+    "tasa_base_prueba": 0.5467,
+    "fecha_corte_division": "2026-12-08T16:53:35Z"
+  },
+  "dias_historial_prospectivo": 0,
+  "aviso_validacion_prospectiva": "Sin validación prospectiva todavía: la señal se validó contra las etiquetas de los autores de mensajes ya publicados, no contra rendimientos futuros. Se necesitan semanas de historial propio para medirla.",
+  "aviso": "Material educativo; no es asesoría de inversión."
+}
