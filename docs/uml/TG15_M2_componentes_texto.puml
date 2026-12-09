@@ -1,0 +1,66 @@
+@startuml TG15_M2_componentes_texto
+' Tema 15 · Misión 2 — Componentes de los motores de sentimiento y la señal de texto (12_senal_texto.json).
+' Modificación T4: quinto motor y componente «Registro de validación prospectiva» conectado al historial diario.
+' Encabezado BATD: el formato exacto lo define el curso (no está en el repositorio); se completa al entregar.
+skinparam componentBackgroundColor white
+skinparam packageBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+header Tema 15 · Misión 2 · Sentimiento y señal de texto · 9-dic-2026
+title Misión 2: motores de sentimiento y señal de texto
+
+package "pipeline (Python)" {
+  [pipeline/noticias.py\ntitulares y calidad] as noticias
+  [pipeline/texto_datos.py\nmensajes con etiqueta del autor] as datos
+  package "Motores comparados contra las etiquetas" {
+    [VADER] as vader
+    [Loughran-McDonald] as lm
+    [FinBERT] as finbert
+    [RoBERTa-Twitter\n(quinto motor, modificación a)] as roberta
+    [TF-IDF + logística\n(motor propio)] as tfidf
+    [LLM libre\n(omitido: sin servicio local)] as llm
+  }
+  [pipeline/texto.py\ncobertura, exactitud balanceada, tiempo] as comparador
+  [Señal por activo con encogimiento\nK bajo y K alto] as senal
+  [Validación cronológica\nAUC con intervalo, ablación, calibración] as validacion
+  [Registro de validación prospectiva\n(por implementar: días de historial = 0)] as registro
+}
+
+database "data_real/" as datareal {
+  [11_noticias_calidad.json] as j11
+  [12_senal_texto.json] as j12
+  [Historial diario\ncortes/AAAA-MM-DD] as historial
+}
+
+package "Sitio (HTML + JS)" {
+  [texto_noticias.html\njs/texto_noticias.js] as pagina
+  [recomendaciones.html\ncuarta señal] as reco
+}
+
+noticias --> datos : titulares
+datos --> comparador : textos y etiquetas
+comparador --> vader
+comparador --> lm
+comparador --> finbert
+comparador --> roberta
+comparador --> tfidf
+comparador ..> llm : omitido con motivo
+comparador --> senal : motor del grupo
+senal --> validacion
+validacion --> j12
+noticias --> j11
+senal --> registro : probabilidad del día
+registro --> historial : lee y escribe
+historial ..> registro : rendimientos ya ocurridos
+registro ..> j12 : dias_historial_prospectivo
+j11 --> pagina
+j12 --> pagina
+j12 --> reco
+
+note bottom of registro
+  La señal nace hoy: sin semanas de historial propio
+  no hay validación prospectiva y así se declara.
+end note
+@enduml

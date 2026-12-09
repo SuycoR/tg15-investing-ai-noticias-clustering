@@ -1,0 +1,90 @@
+@startuml TG15_M4_clases_clustering
+' Tema 15 · Misión 4 — Clases del clustering de carteras (modelo conceptual, no del código).
+' Modificación T4: clases QuintaCartera y ExportadorDeReporte y su relación con ReporteDeClustering.
+' Encabezado BATD: el formato exacto lo define el curso (no está en el repositorio); se completa al entregar.
+skinparam classBackgroundColor white
+skinparam classBorderColor #333333
+skinparam classHeaderBackgroundColor white
+skinparam packageBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+header Tema 15 · Misión 4 · Clustering de carteras · 9-dic-2026
+title Misión 4: clases del clustering de carteras
+
+class Cartera {
+  +id
+  +pesos : Peso por activo
+}
+class Portafolio {
+  +nivel : Conservador | Moderado | Agresivo
+}
+class CarteraMarkowitz {
+  +sharpe
+}
+class QuintaCartera {
+  +pesos iguales sobre los 26 activos
+}
+class CarteraPropia {
+  +activos marcados
+  +pesos normalizados a 1
+}
+
+class MatrizDeCorrelacion {
+  +tickers
+  +correlacion
+  +covarianza
+}
+class Dendrograma {
+  +union(a, b, altura)
+  +orden de hojas
+  +cortar(altura) : Grupo[]
+}
+class Grupo {
+  +activos
+  +peso
+}
+class Metrica {
+  +clave
+  +valor
+  +nivel : favorable | intermedio | atención
+  +lectura
+}
+class ReporteDeClustering {
+  +cartera
+  +corte principal
+  +sensibilidad : cortes 0,3 / 0,5 / 0,7
+  +metricas : ENC, peso del mayor grupo,\npeso de los 2 mayores grupos, razón de\ndiversificación, correlación media ponderada,\ncofenética, silueta
+  +aviso : no es asesoría de inversión
+}
+class ComparacionDeCarteras {
+  +cuatro carteras lado a lado
+  +la más concentrada y por qué
+}
+class ExportadorDeReporte {
+  +descargarTxt(reporte) : archivo con fecha y corte
+  +exportarContrato(reportes) : 13_clustering_carteras.json
+}
+
+Portafolio -up-|> Cartera
+CarteraMarkowitz -up-|> Cartera
+QuintaCartera -up-|> Cartera
+CarteraPropia -up-|> Cartera
+
+Cartera "1" --> "1" Dendrograma : se analiza con
+MatrizDeCorrelacion "1" --> "0..*" Dendrograma : distancia de correlación
+Dendrograma "1" *-- "1..*" Grupo : por corte
+ReporteDeClustering "1" *-- "7" Metrica
+ReporteDeClustering "1" --> "1" Cartera
+ReporteDeClustering "1" --> "1" Dendrograma
+ComparacionDeCarteras "1" o-- "4" ReporteDeClustering
+ExportadorDeReporte ..> ReporteDeClustering : exporta
+ExportadorDeReporte ..> ComparacionDeCarteras : incluye
+
+note right of QuintaCartera
+  Referencia: si ya hay muchos activos, el peso
+  igual muestra cuántos grupos efectivos tiene
+  una cartera «diversificada» solo por conteo.
+end note
+@enduml

@@ -1,0 +1,64 @@
+@startuml TG15_M1_actividades_noticias
+' Tema 15 · Misión 1 — Actividades de la recolección de noticias (11_noticias_calidad.json).
+' Modificación T4: rama «fuente falla» con registro y continuación, y decisión «baja confianza».
+' Encabezado BATD: el formato exacto lo define el curso (no está en el repositorio); se completa al entregar.
+skinparam activityBackgroundColor white
+skinparam activityDiamondBackgroundColor white
+skinparam partitionBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+header Tema 15 · Misión 1 · Noticias de varias fuentes · 9-dic-2026
+title Misión 1: recolección, deduplicación y calidad por activo
+
+start
+:Leer los 26 activos de 01_universo_tickers.json;
+:Identificar el programa (User-Agent) y fijar la espera entre peticiones;
+
+partition "Por cada fuente (Yahoo RSS, Google News RSS, StockTwits, Hacker News)" {
+  repeat
+    :Consultar robots.txt de la fuente;
+    if (¿robots.txt permite la ruta?) then (sí)
+      :Pedir los titulares de cada activo
+      (con espera entre peticiones);
+      if (¿la fuente responde?) then (sí)
+        :Guardar título, enlace, fecha y fuente;
+        :Estado de la fuente = ok;
+      else (no: fuente falla)
+        :Registrar la falla con su detalle
+        (por ejemplo HTTP 429 o tiempo agotado);
+        :Estado de la fuente = falla;
+        note right
+          La falla no detiene el proceso:
+          se continúa con la siguiente fuente.
+        end note
+      endif
+    else (no)
+      :Registrar «omitida» y el motivo (robots.txt);
+      :No hacer ninguna petición;
+    endif
+  repeat while (¿quedan fuentes?) is (sí) not (no)
+}
+
+partition "Deduplicación por activo" {
+  :Quitar repetidos por título normalizado
+  (regla de la guía);
+  :Quitar casi duplicados:
+  coseno mayor que 0,9 sobre TF-IDF sin min_df;
+  :Comparar cuántos documentos quedan con cada regla;
+}
+
+partition "Calidad por activo" {
+  :Contar documentos únicos, fuentes,
+  % de repetición y % de la última semana;
+  if (¿menos de 20 documentos únicos?) then (sí)
+    :Marcar «baja confianza»;
+  else (no)
+    :Marcar «suficiente»;
+  endif
+}
+
+:Escribir 11_noticias_calidad.json;
+:Validar el contrato con tools/validar_contrato.py;
+stop
+@enduml

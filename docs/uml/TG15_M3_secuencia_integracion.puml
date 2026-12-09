@@ -1,0 +1,59 @@
+@startuml TG15_M3_secuencia_integracion
+' Tema 15 · Misión 3 — Secuencia: publicación de datos y recomendación de cuatro señales con prueba de permutación.
+' Modificación T4: paso «registrar instantánea diaria» y fragmento alt «el validador falla: no se publica».
+' Encabezado BATD: el formato exacto lo define el curso (no está en el repositorio); se completa al entregar.
+skinparam participantBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam noteBackgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+header Tema 15 · Misión 3 · Integración de la señal de texto · 9-dic-2026
+title Misión 3: de los datos del pipeline a la recomendación de cuatro señales
+
+participant "GitHub Actions" as actions
+participant "pipeline\n(Python)" as pipeline
+participant "tools/validar_contrato.py" as validador
+database "data_real/" as datos
+actor Persona
+participant "recomendaciones.js" as reco
+participant "EIA.datos\n(js/common.js)" as eia
+participant "js/lib/prng.js\n(semilla 2026)" as prng
+
+== Publicación diaria de los datos ==
+actions -> pipeline : ejecutar (modo diario)
+pipeline -> pipeline : descargar, entrenar y generar los archivos del corte\n(11 y 12 los generan sus propios scripts de noticias y texto)
+pipeline -> validador : validar data_real
+alt el validador falla: no se publica
+  validador --> actions : error con el archivo y la regla
+  actions --> actions : se detiene: los archivos inválidos no se publican
+else el validador aprueba
+  validador --> pipeline : contrato válido
+  pipeline -> datos : escribir archivos del corte
+  pipeline -> datos : registrar instantánea diaria\n(cortes/AAAA-MM-DD)
+  datos --> actions : listo para Pages
+end
+
+== Recomendación en el navegador ==
+Persona -> reco : abrir Recomendaciones (datos reales)
+reco -> eia : datos(05, 06, 10, 12)
+eia -> datos : GET JSON
+datos --> eia : archivos
+eia --> reco : señales disponibles
+reco -> reco : tres señales: clasificadores, regresión, tendencia
+reco -> reco : cuarta señal: lado del texto frente a la mediana
+alt 3 o más votos SUBE de 4
+  reco -> reco : SUBE
+else 1 o menos votos SUBE
+  reco -> reco : BAJA
+else 2 contra 2
+  reco -> reco : desempatan los clasificadores
+end
+reco -> reco : fuerza = cuántas de las 4 señales apoyan
+reco -> prng : crear generador (semilla 2026)
+loop 2000 barajadas
+  reco -> prng : barajar la señal de texto entre activos
+  reco -> reco : contar recomendaciones que cambian
+end
+reco -> reco : probabilidad = barajadas con tantos cambios\no más que el texto real
+reco --> Persona : tarjetas con fuerza y la lectura de la prueba
+@enduml

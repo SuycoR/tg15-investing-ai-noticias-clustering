@@ -11,6 +11,10 @@ material de referencia del docente.
 | Secuencia: orden simulada | [`S14_UML_secuencia_orden.puml`](S14_UML_secuencia_orden.puml) | [PNG](S14_UML_secuencia_orden.png) | Validación, diálogo con «SIMULACIÓN», confirmar o cancelar |
 | Actividades: recomendación | [`S14_UML_actividades_recomendacion.puml`](S14_UML_actividades_recomendacion.puml) | [PNG](S14_UML_actividades_recomendacion.png) | Señales, regla de 2 de 3, fuerza, perfil y aceptar o descartar con deshacer |
 | Casos de uso | [`S14_UML_casos_de_uso.puml`](S14_UML_casos_de_uso.puml) | [PNG](S14_UML_casos_de_uso.png) | Lo que hacen la persona, el docente y el bot de datos, por bloque de la Spec (G.4) |
+| Tema 15 · M1 actividades | [`TG15_M1_actividades_noticias.puml`](TG15_M1_actividades_noticias.puml) | [PNG](TG15_M1_actividades_noticias.png) | Recolección con rama «fuente falla», deduplicación y decisión «baja confianza» |
+| Tema 15 · M2 componentes | [`TG15_M2_componentes_texto.puml`](TG15_M2_componentes_texto.puml) | [PNG](TG15_M2_componentes_texto.png) | Cinco motores, señal de texto, validación y registro prospectivo (por implementar) |
+| Tema 15 · M3 secuencia | [`TG15_M3_secuencia_integracion.puml`](TG15_M3_secuencia_integracion.puml) | [PNG](TG15_M3_secuencia_integracion.png) | Publicación con validador, instantánea diaria y recomendación de cuatro señales con permutación |
+| Tema 15 · M4 clases | [`TG15_M4_clases_clustering.puml`](TG15_M4_clases_clustering.puml) | [PNG](TG15_M4_clases_clustering.png) | QuintaCartera, ExportadorDeReporte y ReporteDeClustering |
 
 ## Cómo se renderizan
 
