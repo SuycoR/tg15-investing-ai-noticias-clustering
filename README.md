@@ -395,7 +395,7 @@ Agregado al sistema para el trabajo grupal del Tema 15 (Minería de Datos, FISI8
 | Misión | Qué se agregó | Contrato | Cómo regenerarlo |
 |---|---|---|---|
 | 1. Noticias | `pipeline/noticias.py`: cuatro fuentes con `robots.txt`, deduplicación por título y por coseno, calidad por activo | `data_real/11_noticias_calidad.json` | `python -m pipeline.noticias` |
-| 2. Sentimiento y señal de texto | `pipeline/texto_datos.py` y `pipeline/texto.py`: cinco motores comparados con las etiquetas de los autores y señal con encogimiento | `data_real/12_senal_texto.json` | `python -m pipeline.texto` (unos 20 minutos por FinBERT y RoBERTa) |
+| 2. Sentimiento y señal de texto | `pipeline/texto_datos.py` y `pipeline/texto.py`: cinco motores comparados con las etiquetas de los autores y señal con encogimiento | `data_real/12_senal_texto.json` | `python -m pipeline.texto_datos` y luego `python -m pipeline.texto` (unos 20 minutos por FinBERT y RoBERTa) |
 | 3. Integración | `js/recomendaciones.js`: regla de cuatro señales, fuerza y prueba de permutación (2 000 barajadas, semilla 2026) | usa 05, 06, 10 y 12 | se calcula en el navegador |
 | 4. Clustering de carteras | `clustering_carteras.html` y `js/lib/clustering.js`, verificado contra scipy | `13_clustering_carteras.json` | se calcula en el navegador |
 
