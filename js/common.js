@@ -46,7 +46,7 @@
     // Bloque nuevo de la Spec W14 (G.4): sugerencias educativas a partir de los modelos, entre Modelos y Cartera
     ["recomendaciones", [["recomendaciones.html", "nav.recomendaciones", "recomendaciones", "recomendacion", 1]]],
     ["cartera", [["optimizador.html", "nav.optimizador", "optimizador", "optimizador", 1], ["portafolios.html", "nav.portafolios", "portafolios", "portafolios", 1],
-      ["backtesting.html", "nav.backtesting", "backtesting", "backtesting", 1]]],
+      ["backtesting.html", "nav.backtesting", "backtesting", "backtesting", 1], ["clustering_carteras.html", "nav.clustering_carteras", "clustering_carteras", "comparar", 1]]],
     ["operacion", [["trading.html", "nav.trading", "trading", "trading"], ["leaderboard.html", "nav.leaderboard", "leaderboard", "trofeo"]]],
     ["cuenta", [["perfil.html", "nav.perfil", "perfil", "usuario"], ["configuracion.html", "shell.configuracion", "configuracion", "ajustes"],
       ["ayuda.html", "nav.ayuda", "ayuda", "ayuda"], ["acerca.html", "nav.acerca", "acerca", "info"]]]

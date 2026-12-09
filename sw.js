@@ -6,15 +6,15 @@
    · MediaPipe (cámara, bajo demanda) y los datos reales históricos pesados: solo red, no se guardan por adelantado.
    Rutas relativas al alcance del service worker: funciona igual en GitHub Pages (/<repositorio>/) y en local. */
 "use strict";
-const VERSION = "1.4.0-w14";
+const VERSION = "1.5.0-tg15";
 const CASCARON = "eia-cascaron-" + VERSION, DINAMICA = "eia-dinamica-" + VERSION;
 const PAGINAS = ["index.html", "activo.html", "comparador.html", "watchlist.html", "ordenes.html", "clasificacion.html", "regresion.html",
-  "recomendaciones.html", "optimizador.html", "portafolios.html", "backtesting.html", "trading.html", "leaderboard.html", "perfil.html",
+  "recomendaciones.html", "optimizador.html", "portafolios.html", "backtesting.html", "clustering_carteras.html", "trading.html", "leaderboard.html", "perfil.html",
   "configuracion.html", "ayuda.html", "acerca.html", "404.html"];
 const CODIGO = ["css/styles.css", "js/common.js", "js/dashboard.js", "js/activo.js", "js/comparador.js", "js/watchlist.js", "js/ordenes.js",
-  "js/clasificacion.js", "js/regresion.js", "js/recomendaciones.js", "js/optimizador.js", "js/portafolios.js", "js/backtesting.js",
+  "js/clasificacion.js", "js/regresion.js", "js/recomendaciones.js", "js/optimizador.js", "js/portafolios.js", "js/backtesting.js", "js/clustering_carteras.js",
   "js/trading.js", "js/leaderboard.js", "js/perfil.js", "js/configuracion.js", "js/ayuda.js", "js/acerca.js", "js/no-encontrada.js",
-  "js/lib/almacen.js", "js/lib/backtest.js", "js/lib/estadistica.js", "js/lib/i18n-calidad.js", "js/lib/markowitz.js", "js/lib/mercado.js",
+  "js/lib/almacen.js", "js/lib/backtest.js", "js/lib/clustering.js", "js/lib/estadistica.js", "js/lib/i18n-calidad.js", "js/lib/markowitz.js", "js/lib/mercado.js",
   "js/lib/nsga2.js", "js/lib/nsga3.js", "js/lib/prng.js", "js/lib/senales.js", "js/lib/simplex.js",
   "js/a11y/panel.js", "js/a11y/voz.js", "js/a11y/sonificacion.js", "js/workers/backtest.worker.js", "js/workers/optimizador.worker.js"];
 const RECURSOS = ["manifest.webmanifest", "assets/iconos.svg", "assets/app/icono-192.png", "assets/app/icono-512.png",

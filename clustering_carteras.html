@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="clustering_carteras.titulo_pagina">Clustering de carteras · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="clustering_carteras.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="clustering_carteras.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="clustering_carteras.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="clustering_carteras.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="clustering_carteras.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="clustering_carteras.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="clustering_carteras.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="clustering_carteras.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="clustering_carteras.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="clustering_carteras.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="clustering_carteras.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="clustering_carteras.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="clustering_carteras.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="clustering_carteras.html">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
+<body data-page="clustering_carteras">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/lib/clustering.js"></script>
+<script src="js/common.js"></script>
+<main>
+<h1 data-i18n="clustering_carteras.titulo">Clustering de carteras</h1>
+<p class="sub" data-i18n="clustering_carteras.sub">¿Cuántos grupos de activos que se mueven juntos hay de verdad dentro de una cartera?</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+<p class="acciones-vista"><button type="button" class="btn-enlace" data-copiar-enlace data-i18n-attr="title=shell.copiar_enlace_titulo" title="Copiar el enlace de esta vista, con su activo, filtros y periodo"><span data-i18n="shell.copiar_enlace">Copiar enlace</span></button></p>
+<div id="ficha"></div>
+
+<section class="card" aria-labelledby="h-carteras">
+  <h2 id="h-carteras" data-i18n="clustering_carteras.carteras_titulo">1. Elige una cartera</h2>
+  <p class="mut" id="carteras-ayuda">Las cuatro primeras las genera el sistema; la quinta reparte el mismo peso entre los 26 activos. También puedes armar otra.</p>
+  <div id="lista-carteras"></div>
+  <p class="acciones">
+    <button type="button" class="btn primary" id="enviar"><span data-i18n="clustering_carteras.enviar">Enviar al módulo de clustering</span> <span class="flecha" aria-hidden="true">→</span></button>
+    <button type="button" class="btn" id="comparar">Comparar las 4 carteras</button>
+  </p>
+  <details id="armar">
+    <summary data-i18n="clustering_carteras.armar_titulo">Armar otra cartera</summary>
+    <p class="mut" id="armar-ayuda">Marca los activos y ajusta los pesos. Se normalizan para sumar 100 %. Se necesitan al menos 3 activos.</p>
+    <p class="acciones"><button type="button" id="repartir" data-i18n="clustering_carteras.repartir">Repartir en partes iguales entre los marcados</button> <button type="button" id="limpiar" data-i18n="clustering_carteras.limpiar">Desmarcar todos</button></p>
+    <div id="editor"></div>
+    <p id="estado-editor" class="mut" role="status"></p>
+  </details>
+</section>
+
+<section class="card" id="reporte" aria-labelledby="h-reporte" hidden></section>
+<section class="card" id="comparacion" aria-labelledby="h-comparacion" hidden></section>
+
+<section class="card" id="honestidad"></section>
+<script src="js/clustering_carteras.js"></script>
+</main></body></html>
