@@ -412,6 +412,8 @@ Resultados publicados tal como salieron: AUC de la señal de texto 0,637; la pru
 - Los modelos predicen poco y los resultados se publican **tal como salen**, aunque sean desfavorables. Las fichas de cada módulo lo muestran.
 - En DataLab los modelos, frentes y backtesting son sintéticos y no sirven para sacar conclusiones de mercado.
 - Las traducciones distintas de español e inglés no están revisadas por hablantes.
+- **No hay validación prospectiva todavía:** el registro empieza a acumular días desde la primera señal guardada; hasta entonces la señal de texto solo se valida con división cronológica, AUC con intervalo y calibración.
+- **Cortes mensuales:** el modo `diario` copia los cortes ya publicados, así que al cambiar de mes el índice queda sin el corte nuevo hasta la siguiente ejecución. El modo `incremental` (`python -m pipeline.ejecutar --modo incremental`) reutiliza los cortes publicados y genera solo los que faltan; `cortes` y `completo` reentrenan los 12. Mientras falte ese corte, la prueba `tests/datos/test_cortes.py` falla y se deja así a propósito, sin relajarla.
 - El pipeline es **determinista** (semilla 2026) pero depende de las versiones fijadas en `pipeline/requirements.txt` y de que Yahoo entregue los mismos datos.
 
 ## Origen, créditos y licencia
