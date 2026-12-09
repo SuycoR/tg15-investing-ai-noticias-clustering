@@ -360,9 +360,14 @@
     "mensajes_prueba": 503,
     "tasa_base_entrenamiento": 0.8082,
     "tasa_base_prueba": 0.5467,
-    "fecha_corte_division": "2026-12-08T16:53:35Z"
+    "fecha_corte_division": "2026-12-08T16:53:35Z",
+    "nivel_ic_pct": 95
   },
   "dias_historial_prospectivo": 0,
   "aviso_validacion_prospectiva": "Sin validación prospectiva todavía: la señal se validó contra las etiquetas de los autores de mensajes ya publicados, no contra rendimientos futuros. Se necesitan semanas de historial propio para medirla.",
-  "aviso": "Material educativo; no es asesoría de inversión."
+  "aviso": "Material educativo; no es asesoría de inversión.",
+  "k_encogimiento": [
+    3,
+    30
+  ]
 }

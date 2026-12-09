@@ -24,6 +24,7 @@ SEMILLA = 2026
 FRACCION_PRUEBA = 0.3
 REMUESTRAS = 2000          # bootstrap del AUC
 K_ENCOGIMIENTO = (3, 30)   # fuerza del encogimiento hacia la media del universo
+NIVEL_IC_PCT = 95          # nivel del intervalo del AUC (percentiles 2,5 y 97,5)
 BINES = 5
 MODELOS_HF = {"finbert": "ProsusAI/finbert", "roberta_twitter": "cardiffnlp/twitter-roberta-base-sentiment-latest"}
 AVISO_PROSPECTIVA = ("Sin validación prospectiva todavía: la señal se validó contra las etiquetas de los autores de mensajes ya "
@@ -205,7 +206,7 @@ def senal_y_validacion(msgs, docs_activo, tickers):
         s["lado"] = "SUBE" if s["prob_texto"] >= round(mediana, 4) else "BAJA"
         s["lado_k3"] = "SUBE" if s["prob_k3"] >= round(mediana, 4) else "BAJA"
         s["lado_k30"] = "SUBE" if s["prob_k30"] >= round(mediana, 4) else "BAJA"
-    validacion = {"auc": round(auc, 4), "auc_ic95": [round(lo, 4), round(hi, 4)], "remuestras_bootstrap": REMUESTRAS,
+    validacion = {"auc": round(auc, 4), "auc_ic95": [round(lo, 4), round(hi, 4)], "nivel_ic_pct": NIVEL_IC_PCT, "remuestras_bootstrap": REMUESTRAS,
                   "auc_sin_palabras_activo": round(auc_abl, 4), "calibracion": calibracion(y[prueba], pred),
                   "mensajes_entrenamiento": int(len(ent)), "mensajes_prueba": int(len(prueba)),
                   "tasa_base_entrenamiento": round(float(y[ent].mean()), 4), "tasa_base_prueba": round(float(y[prueba].mean()), 4),
@@ -226,7 +227,7 @@ def ejecutar(salida="data_real"):
     motores, omitidos = evaluar_motores(textos, y)
     senal, mediana, validacion, tasa = senal_y_validacion(msgs, por_activo, tickers)
     doc = {"version_contrato": 1, "generado_en": datetime.now(timezone.utc).isoformat(), "semilla": SEMILLA,
-           "mensajes_etiquetados": len(msgs), "tasa_base": round(tasa, 4), "motores": motores, "motores_omitidos": omitidos,
+           "mensajes_etiquetados": len(msgs), "k_encogimiento": list(K_ENCOGIMIENTO), "tasa_base": round(tasa, 4), "motores": motores, "motores_omitidos": omitidos,
            "mediana_universo": mediana, "senal": senal, "validacion": validacion, "dias_historial_prospectivo": 0,
            "aviso_validacion_prospectiva": AVISO_PROSPECTIVA,
            "aviso": "Material educativo; no es asesoría de inversión."}
