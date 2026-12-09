@@ -4,13 +4,13 @@
 
 **Sistema web de modelos predictivos para el mercado bursátil: clasificación de tendencia, regresión de precios y optimización de carteras, con datos reales de Yahoo Finance actualizados automáticamente en la nube.**
 
-[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github)](https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/)
-[![QA](https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/qa.yml/badge.svg)](https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/qa.yml)
-[![Datos](https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/actualizar-datos.yml/badge.svg)](https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/actualizar-datos.yml)
+[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github)](https://suycor.github.io/tg15-investing-ai-noticias-clustering/)
+[![QA](https://github.com/SuycoR/tg15-investing-ai-noticias-clustering/actions/workflows/qa.yml/badge.svg)](https://github.com/SuycoR/tg15-investing-ai-noticias-clustering/actions/workflows/qa.yml)
+[![Datos](https://github.com/SuycoR/tg15-investing-ai-noticias-clustering/actions/workflows/actualizar-datos.yml/badge.svg)](https://github.com/SuycoR/tg15-investing-ai-noticias-clustering/actions/workflows/actualizar-datos.yml)
 [![WCAG 2.2 AA](https://img.shields.io/badge/accesibilidad-WCAG%202.2%20AA-005a9c)](#accesibilidad)
 [![Licencia](https://img.shields.io/badge/licencia-CC%20BY%204.0-lightgrey)](LICENSE)
 
-https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/
+https://suycor.github.io/tg15-investing-ai-noticias-clustering/
 
 </div>
 
@@ -51,41 +51,43 @@ Es una **línea base** reutilizable: la estructura, las convenciones y el contra
 
 ## Demo y URLs
 
-Base del sitio: `https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/`
+Base del sitio: `https://suycor.github.io/tg15-investing-ai-noticias-clustering/`
 
 | Página | Qué muestra | URL |
 |---|---|---|
-| Dashboard (inicio) | Indicadores del mercado, velas y universo de 26 activos | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/index.html |
-| Detalle de activo | Precio, velas, qué dicen los modelos de un activo | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/activo.html?t=XLV |
-| Comparador | Hasta 5 activos en base 100 | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/comparador.html |
-| Watchlist y alertas | Seguimiento con alertas de precio o variación | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/watchlist.html |
-| Historial de órdenes | Órdenes simuladas, filtros y exportación CSV | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/ordenes.html |
-| Clasificación | 18 modelos: SUBE o BAJA, consenso, métricas | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/clasificacion.html |
-| Regresión | Pronóstico de precio a 30 sesiones | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/regresion.html |
-| Recomendaciones | Sugerencia educativa por activo (2 de 3 señales) | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/recomendaciones.html |
-| Optimizador | Markowitz, NSGA-II y NSGA-III | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/optimizador.html |
-| Portafolios | Tres niveles de riesgo con la razón de cada activo | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/portafolios.html |
-| Backtesting | Curvas de capital y caídas frente a SPY, QQQ, EPU y 1/N | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/backtesting.html |
-| Trading simulado | Órdenes simuladas con confirmación | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/trading.html |
-| Leaderboard | Liga ficticia con tu posición | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/leaderboard.html |
-| Perfil | Perfil de riesgo orientativo y datos locales | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/perfil.html |
-| Configuración | Idioma, zona horaria, formatos, auditoría i18n | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/configuracion.html |
-| Ayuda | Primeros pasos, atajos, voz, glosario | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/ayuda.html |
-| Acerca de | Qué es real y qué es sintético, modelos, tecnologías | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/acerca.html |
-| Página no encontrada | Salida para rutas desconocidas | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/404.html |
+| Dashboard (inicio) | Indicadores del mercado, velas y universo de 26 activos | https://suycor.github.io/tg15-investing-ai-noticias-clustering/index.html |
+| Detalle de activo | Precio, velas, qué dicen los modelos de un activo | https://suycor.github.io/tg15-investing-ai-noticias-clustering/activo.html?t=XLV |
+| Comparador | Hasta 5 activos en base 100 | https://suycor.github.io/tg15-investing-ai-noticias-clustering/comparador.html |
+| Watchlist y alertas | Seguimiento con alertas de precio o variación | https://suycor.github.io/tg15-investing-ai-noticias-clustering/watchlist.html |
+| Historial de órdenes | Órdenes simuladas, filtros y exportación CSV | https://suycor.github.io/tg15-investing-ai-noticias-clustering/ordenes.html |
+| Clasificación | 18 modelos: SUBE o BAJA, consenso, métricas | https://suycor.github.io/tg15-investing-ai-noticias-clustering/clasificacion.html |
+| Regresión | Pronóstico de precio a 30 sesiones | https://suycor.github.io/tg15-investing-ai-noticias-clustering/regresion.html |
+| Recomendaciones | Sugerencia educativa por activo (2 de 3 señales) | https://suycor.github.io/tg15-investing-ai-noticias-clustering/recomendaciones.html |
+| Optimizador | Markowitz, NSGA-II y NSGA-III | https://suycor.github.io/tg15-investing-ai-noticias-clustering/optimizador.html |
+| Portafolios | Tres niveles de riesgo con la razón de cada activo | https://suycor.github.io/tg15-investing-ai-noticias-clustering/portafolios.html |
+| Backtesting | Curvas de capital y caídas frente a SPY, QQQ, EPU y 1/N | https://suycor.github.io/tg15-investing-ai-noticias-clustering/backtesting.html |
+| Trading simulado | Órdenes simuladas con confirmación | https://suycor.github.io/tg15-investing-ai-noticias-clustering/trading.html |
+| Leaderboard | Liga ficticia con tu posición | https://suycor.github.io/tg15-investing-ai-noticias-clustering/leaderboard.html |
+| Perfil | Perfil de riesgo orientativo y datos locales | https://suycor.github.io/tg15-investing-ai-noticias-clustering/perfil.html |
+| Configuración | Idioma, zona horaria, formatos, auditoría i18n | https://suycor.github.io/tg15-investing-ai-noticias-clustering/configuracion.html |
+| Ayuda | Primeros pasos, atajos, voz, glosario | https://suycor.github.io/tg15-investing-ai-noticias-clustering/ayuda.html |
+| Acerca de | Qué es real y qué es sintético, modelos, tecnologías | https://suycor.github.io/tg15-investing-ai-noticias-clustering/acerca.html |
+| Clustering de carteras | Cinco carteras, «Enviar» al clustering, dendrograma, siete métricas y referencia por sector | https://suycor.github.io/tg15-investing-ai-noticias-clustering/clustering_carteras.html |
+| Noticias y señal de texto | Calidad de las noticias por activo, motores de sentimiento y señal de texto | https://suycor.github.io/tg15-investing-ai-noticias-clustering/texto_noticias.html |
+| Página no encontrada | Salida para rutas desconocidas | https://suycor.github.io/tg15-investing-ai-noticias-clustering/404.html |
 
 **Vistas listas para presentar** (el estado de la vista vive en la URL):
 
 | Vista | URL |
 |---|---|
-| Datos reales de Yahoo, Dashboard | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/index.html?modo=real |
-| Datos reales, Clasificación | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/clasificacion.html?modo=real |
-| Datos reales, Regresión | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/regresion.html?modo=real |
-| Datos reales, Optimizador | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/optimizador.html?modo=real |
-| Datos reales, Backtesting del nivel Moderado | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/backtesting.html?modo=real&nivel=Moderado |
-| Datos reales, activo con rango personalizado | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/?modo=real&t=XLV&rango=3m&desde=2025-06-01&hasta=2026-11-18 |
-| Comparador con activos elegidos | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/comparador.html?activos=NVDA,AAPL |
-| Interfaz en inglés | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/index.html?lang=en-US |
+| Datos reales de Yahoo, Dashboard | https://suycor.github.io/tg15-investing-ai-noticias-clustering/index.html?modo=real |
+| Datos reales, Clasificación | https://suycor.github.io/tg15-investing-ai-noticias-clustering/clasificacion.html?modo=real |
+| Datos reales, Regresión | https://suycor.github.io/tg15-investing-ai-noticias-clustering/regresion.html?modo=real |
+| Datos reales, Optimizador | https://suycor.github.io/tg15-investing-ai-noticias-clustering/optimizador.html?modo=real |
+| Datos reales, Backtesting del nivel Moderado | https://suycor.github.io/tg15-investing-ai-noticias-clustering/backtesting.html?modo=real&nivel=Moderado |
+| Datos reales, activo con rango personalizado | https://suycor.github.io/tg15-investing-ai-noticias-clustering/?modo=real&t=XLV&rango=3m&desde=2025-06-01&hasta=2026-11-18 |
+| Comparador con activos elegidos | https://suycor.github.io/tg15-investing-ai-noticias-clustering/comparador.html?activos=NVDA,AAPL |
+| Interfaz en inglés | https://suycor.github.io/tg15-investing-ai-noticias-clustering/index.html?lang=en-US |
 
 Parámetros de URL: `modo` (`real` o `profesor`, este último es el identificador interno de **DataLab**), `lang` (cualquiera de los 13 idiomas), `t` (activo), `nivel` (`Conservador`, `Moderado`, `Agresivo`), `activos` y `periodo` (Comparador), `rango`, `desde` y `hasta` (rango de fechas).
 
@@ -93,14 +95,14 @@ Parámetros de URL: `modo` (`real` o `profesor`, este último es el identificado
 
 | Recurso | URL |
 |---|---|
-| Metadatos de los datos reales (fecha de corte, versiones, duración) | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/data_real/meta.json |
-| Pronósticos y modelos de clasificación (reales) | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/data_real/05_clasificadores_binarios.json |
-| Pronósticos y modelos de regresión (reales) | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/data_real/06_regresores_precio_30d.json |
-| Optimización (reales) | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/data_real/07_optimizador_markowitz_nsga.json |
-| Repositorio | https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base |
-| Workflow de actualización de datos | https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/actualizar-datos.yml |
-| Workflow de pruebas (QA) | https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/qa.yml |
-| Ejecutar la actualización a mano | https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/actualizar-datos.yml (botón **Run workflow**) |
+| Metadatos de los datos reales (fecha de corte, versiones, duración) | https://suycor.github.io/tg15-investing-ai-noticias-clustering/data_real/meta.json |
+| Pronósticos y modelos de clasificación (reales) | https://suycor.github.io/tg15-investing-ai-noticias-clustering/data_real/05_clasificadores_binarios.json |
+| Pronósticos y modelos de regresión (reales) | https://suycor.github.io/tg15-investing-ai-noticias-clustering/data_real/06_regresores_precio_30d.json |
+| Optimización (reales) | https://suycor.github.io/tg15-investing-ai-noticias-clustering/data_real/07_optimizador_markowitz_nsga.json |
+| Repositorio | https://github.com/SuycoR/tg15-investing-ai-noticias-clustering |
+| Workflow de actualización de datos | https://github.com/SuycoR/tg15-investing-ai-noticias-clustering/actions/workflows/actualizar-datos.yml |
+| Workflow de pruebas (QA) | https://github.com/SuycoR/tg15-investing-ai-noticias-clustering/actions/workflows/qa.yml |
+| Ejecutar la actualización a mano | https://github.com/SuycoR/tg15-investing-ai-noticias-clustering/actions/workflows/actualizar-datos.yml (botón **Run workflow**) |
 
 ## Los dos modos de datos: DataLab y Reales · Yahoo
 
@@ -325,8 +327,8 @@ Cada módulo sigue el mismo patrón: `EIA.modulo({ id, cargar, pintar })`. Las f
 ### Ejecutar el sitio en local
 
 ```bash
-git clone https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base.git
-cd w14-investing-ai-linea-base
+git clone https://github.com/SuycoR/tg15-investing-ai-noticias-clustering.git
+cd tg15-investing-ai-noticias-clustering
 python -m http.server 8000
 ```
 
@@ -422,4 +424,4 @@ Este repositorio es una copia independiente, administrada por separado, del sist
 
 El código se desarrolló con asistencia de IA (Claude Code y Codex), declarada en [`docs/ia/DECLARACION_USO_IA.md`](docs/ia/DECLARACION_USO_IA.md); los prompts literales están en [`PROMPTS_USADOS.md`](PROMPTS_USADOS.md).
 
-El código, los textos y los datos sintéticos del material base se distribuyen bajo [CC BY 4.0](LICENSE): conserva la licencia y la atribución al reutilizarlos. Los datos de Yahoo Finance de `data_real/` **no** se incluyen bajo esa licencia y se usan con fines educativos.
+Este repositorio parte de la línea base `w14-investing-ai-linea-base` (https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base), del docente. El código, los textos y los datos sintéticos del material base se distribuyen bajo [CC BY 4.0](LICENSE): conserva la licencia y la atribución al reutilizarlos. Los datos de Yahoo Finance de `data_real/` **no** se incluyen bajo esa licencia y se usan con fines educativos.
