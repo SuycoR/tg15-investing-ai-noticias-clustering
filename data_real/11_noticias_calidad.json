@@ -1,0 +1,313 @@
+{
+  "version_contrato": 1,
+  "generado_en": "2026-12-09T00:15:37.765128+00:00",
+  "agente": "EIA-UNMSM-TG15/1.0 (curso Mineria de Datos FISI80; uso academico; contacto: via repositorio del grupo)",
+  "umbral_baja_confianza": 20,
+  "ventana_dias": 7,
+  "fuentes": [
+    {
+      "id": "yahoo_finance_rss",
+      "tipo": "rss",
+      "nueva_en_t15": false,
+      "licencia": "RSS público de Yahoo Finance; uso personal y académico, se guarda solo título y enlace",
+      "estado": "omitida",
+      "docs": 0,
+      "peticiones": 0,
+      "errores": 0,
+      "robots_txt": "no permitido",
+      "robots_nota": "robots.txt consultado",
+      "detalle": "robots.txt no permite la ruta consultada; no se hizo ninguna petición"
+    },
+    {
+      "id": "google_news_rss",
+      "tipo": "rss",
+      "nueva_en_t15": false,
+      "licencia": "RSS de Google News; condiciones de Google, uso no comercial; se guarda solo título y enlace",
+      "estado": "omitida",
+      "docs": 0,
+      "peticiones": 0,
+      "errores": 0,
+      "robots_txt": "no permitido",
+      "robots_nota": "robots.txt consultado",
+      "detalle": "robots.txt no permite la ruta consultada; no se hizo ninguna petición"
+    },
+    {
+      "id": "stocktwits_api",
+      "tipo": "json",
+      "nueva_en_t15": false,
+      "licencia": "API pública sin clave de StockTwits; condiciones de uso de StockTwits, se guarda solo el texto breve del mensaje",
+      "estado": "ok",
+      "docs": 780,
+      "peticiones": 26,
+      "errores": 0,
+      "robots_txt": "permitido",
+      "robots_nota": "robots.txt consultado"
+    },
+    {
+      "id": "hacker_news_algolia",
+      "tipo": "json",
+      "nueva_en_t15": true,
+      "licencia": "API pública y gratuita de Hacker News vía Algolia, sin clave; se guarda solo título, enlace y fecha de cada historia",
+      "estado": "ok",
+      "docs": 444,
+      "peticiones": 26,
+      "errores": 0,
+      "robots_txt": "permitido",
+      "robots_nota": "robots.txt no existe (HTTP 404): sin restricciones declaradas"
+    }
+  ],
+  "deduplicacion": {
+    "umbral_coseno": 0.9,
+    "documentos_brutos": 1224,
+    "tras_titulo_normalizado": 1202,
+    "tras_coseno": 1187,
+    "eliminados_solo_por_coseno": 15
+  },
+  "ejemplos_casi_duplicados": [
+    {
+      "ticker": "XLI",
+      "conservado": "The majors today, 12/8/2026  GOLD $GLD  EMERGING MARKETS $VWO   TECHNOLOGY $VGT   LONG BONDS $TLT   INDUSTRIALS $XLI",
+      "descartado": "The majors today, 12/7/2026  GOLD $GLD   EMERGING MARKETS $VWO   TECHNOLOGY $VGT   LONG BONDS $TLT  INDUSTRIALS $XLI",
+      "coseno": 1.0
+    },
+    {
+      "ticker": "XLI",
+      "conservado": "Industry Sectors ranked by price strength and price momentum as of the Dec. 4 close:  $XLI",
+      "descartado": "Industry Sectors ranked by price strength and price momentum as of the Dec. 3 close:  $XLI",
+      "coseno": 1.0
+    },
+    {
+      "ticker": "XLRE",
+      "conservado": "$SPY $NAIL $XLRE",
+      "descartado": "$NAIL $XLRE $SPY",
+      "coseno": 1.0
+    },
+    {
+      "ticker": "XLRE",
+      "conservado": "$SPY $NAIL $XLRE",
+      "descartado": "$SPY $XLRE $NAIL",
+      "coseno": 1.0
+    },
+    {
+      "ticker": "XLC",
+      "conservado": "Industry Sectors ranked by price strength and price momentum as of the Dec. 8 close:  $XLC",
+      "descartado": "Industry Sectors ranked by price strength and price momentum as of the Dec. 2 close:  $XLC",
+      "coseno": 1.0
+    }
+  ],
+  "concentracion_7d": {
+    "documentos_7d": 751,
+    "activos_con_una_sola_fuente_7d": 18
+  },
+  "activos": [
+    {
+      "ticker": "AAPL",
+      "documentos": 79,
+      "fuentes": 2,
+      "pct_repeticion": 1.2,
+      "pct_ultimos_7d": 100.0,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "MSFT",
+      "documentos": 78,
+      "fuentes": 2,
+      "pct_repeticion": 2.5,
+      "pct_ultimos_7d": 100.0,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "GOOGL",
+      "documentos": 78,
+      "fuentes": 2,
+      "pct_repeticion": 2.5,
+      "pct_ultimos_7d": 38.5,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "AMZN",
+      "documentos": 77,
+      "fuentes": 2,
+      "pct_repeticion": 3.8,
+      "pct_ultimos_7d": 100.0,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "NVDA",
+      "documentos": 78,
+      "fuentes": 2,
+      "pct_repeticion": 2.5,
+      "pct_ultimos_7d": 100.0,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "META",
+      "documentos": 78,
+      "fuentes": 2,
+      "pct_repeticion": 2.5,
+      "pct_ultimos_7d": 39.7,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "TSLA",
+      "documentos": 78,
+      "fuentes": 2,
+      "pct_repeticion": 2.5,
+      "pct_ultimos_7d": 79.5,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "BVN",
+      "documentos": 29,
+      "fuentes": 1,
+      "pct_repeticion": 3.3,
+      "pct_ultimos_7d": 0.0,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "FSM",
+      "documentos": 54,
+      "fuentes": 2,
+      "pct_repeticion": 3.6,
+      "pct_ultimos_7d": 0.0,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "SCCO",
+      "documentos": 34,
+      "fuentes": 2,
+      "pct_repeticion": 0.0,
+      "pct_ultimos_7d": 8.8,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "BHP",
+      "documentos": 77,
+      "fuentes": 2,
+      "pct_repeticion": 3.8,
+      "pct_ultimos_7d": 1.3,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "B",
+      "documentos": 31,
+      "fuentes": 2,
+      "pct_repeticion": 6.1,
+      "pct_ultimos_7d": 90.3,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "XLK",
+      "documentos": 32,
+      "fuentes": 2,
+      "pct_repeticion": 0.0,
+      "pct_ultimos_7d": 93.8,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "XLF",
+      "documentos": 31,
+      "fuentes": 2,
+      "pct_repeticion": 0.0,
+      "pct_ultimos_7d": 96.8,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "XLE",
+      "documentos": 30,
+      "fuentes": 2,
+      "pct_repeticion": 3.2,
+      "pct_ultimos_7d": 96.7,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "XLV",
+      "documentos": 29,
+      "fuentes": 1,
+      "pct_repeticion": 3.3,
+      "pct_ultimos_7d": 100.0,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "XLY",
+      "documentos": 30,
+      "fuentes": 1,
+      "pct_repeticion": 0.0,
+      "pct_ultimos_7d": 56.7,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "XLP",
+      "documentos": 29,
+      "fuentes": 1,
+      "pct_repeticion": 3.3,
+      "pct_ultimos_7d": 100.0,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "XLI",
+      "documentos": 27,
+      "fuentes": 1,
+      "pct_repeticion": 10.0,
+      "pct_ultimos_7d": 63.0,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "XLU",
+      "documentos": 30,
+      "fuentes": 1,
+      "pct_repeticion": 0.0,
+      "pct_ultimos_7d": 60.0,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "XLB",
+      "documentos": 30,
+      "fuentes": 1,
+      "pct_repeticion": 0.0,
+      "pct_ultimos_7d": 13.3,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "XLRE",
+      "documentos": 24,
+      "fuentes": 1,
+      "pct_repeticion": 20.0,
+      "pct_ultimos_7d": 25.0,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "XLC",
+      "documentos": 28,
+      "fuentes": 1,
+      "pct_repeticion": 6.7,
+      "pct_ultimos_7d": 53.6,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "SPY",
+      "documentos": 33,
+      "fuentes": 2,
+      "pct_repeticion": 0.0,
+      "pct_ultimos_7d": 90.9,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "QQQ",
+      "documentos": 32,
+      "fuentes": 2,
+      "pct_repeticion": 3.0,
+      "pct_ultimos_7d": 90.6,
+      "baja_confianza": false
+    },
+    {
+      "ticker": "EPU",
+      "documentos": 31,
+      "fuentes": 2,
+      "pct_repeticion": 0.0,
+      "pct_ultimos_7d": 3.2,
+      "baja_confianza": false
+    }
+  ],
+  "aviso": "Material educativo; no es asesoría de inversión. Los titulares se usan solo para medir cobertura y calidad."
+}
