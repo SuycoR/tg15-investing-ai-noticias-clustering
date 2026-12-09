@@ -14,6 +14,7 @@ import time
 import numpy as np
 from .descarga import descargar
 from .externos import conservar_externos
+from .cortes import lista_cortes,reutilizar_cortes
 from .descarga_cierres import ROOT,CACHE,FUENTE,corte_cerrado
 from .variables import construir
 from .modelos import entrenar
@@ -70,12 +71,13 @@ def ejecutar(salida,corte=None,modo='completo',epocas=3):
     escribir(staging/'cierres_historicos.json',{'fechas':fechas(panel.index),'cierres':{t:numeros(panel[t],8) for t in panel}})
     if modo=='diario' and (salida/'cortes').exists():shutil.copytree(salida/'cortes',staging/'cortes')
     cortes=[]
-    if modo in ['completo','cortes']:
-        mensuales=panel.groupby(panel.index.to_period('M')).tail(1).index
-        cortes=[str(f.date()) for f in mensuales if f.to_period('M')<panel.index[-1].to_period('M')][-12:]
+    if modo in ['completo','cortes','incremental']:
+        cortes=lista_cortes(fechas(panel.index))
+        # incremental: reutiliza los cortes ya publicados y solo genera los que faltan.
+        pendientes=reutilizar_cortes(salida,staging,cortes) if modo=='incremental' else cortes
         # Cortes independientes; dos procesos CPU, cuatro hilos por modelo.
         with ProcessPoolExecutor(max_workers=2) as pool:
-            trabajos={pool.submit(generar,u,datos,panel,fecha,epocas):fecha for fecha in cortes}
+            trabajos={pool.submit(generar,u,datos,panel,fecha,epocas):fecha for fecha in pendientes}
             for trabajo in as_completed(trabajos):
                 fecha=trabajos[trabajo];hist,ha=trabajo.result()
                 for n in ['05','06','07','08']:escribir(staging/'cortes'/fecha/ARCHIVOS[n],hist[n])
@@ -94,7 +96,7 @@ def ejecutar(salida,corte=None,modo='completo',epocas=3):
     publicar(staging,salida)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--salida',type=Path,default=ROOT/'data_real');p.add_argument('--corte');p.add_argument('--modo',choices=['diario','cortes','completo'],default='completo');p.add_argument('--epocas',type=int,default=3)
+    p=argparse.ArgumentParser();p.add_argument('--salida',type=Path,default=ROOT/'data_real');p.add_argument('--corte');p.add_argument('--modo',choices=['diario','cortes','incremental','completo'],default='completo');p.add_argument('--epocas',type=int,default=3)
     a=p.parse_args()
     if not 1<=a.epocas<=15: p.error('Épocas entre 1 y 15')
     ejecutar(a.salida,a.corte,a.modo,a.epocas)

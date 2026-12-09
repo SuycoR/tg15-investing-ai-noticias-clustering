@@ -7,7 +7,7 @@ on:
     inputs:
       modo:
         type: choice
-        options: [diario, cortes, completo]
+        options: [diario, cortes, incremental, completo]
         default: completo
 permissions:
   contents: read
@@ -47,11 +47,11 @@ jobs:
           if [ "$EVENTO" = "workflow_dispatch" ]; then
             MODO="$MODO_MANUAL"
           elif [ "$HORARIO" = "0 6 * * 0" ]; then
-            MODO=cortes
+            MODO=incremental
           else
             MODO=diario
           fi
-          case "$MODO" in diario|cortes|completo) ;; *) exit 1 ;; esac
+          case "$MODO" in diario|cortes|incremental|completo) ;; *) exit 1 ;; esac
           python -m pipeline.ejecutar --salida data_real --modo "$MODO"
           python tools/validar_contrato.py data_real --modo real
       - name: Conservar resultado validado
