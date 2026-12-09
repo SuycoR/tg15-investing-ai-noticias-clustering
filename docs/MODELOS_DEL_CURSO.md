@@ -4,7 +4,7 @@ Estado al 8 de diciembre de 2026. La tabla 4 de la especificación pide desplega
 
 | Tema | Modelo o técnica | Estado | Dónde se ve | Referencia ingenua |
 |---|---|---|---|---|
-| 9 | Clustering jerárquico de activos | Desplegado (como clustering de carteras) | `clustering_carteras.html`, `13_clustering_carteras.json`, pruebas contra scipy | Agrupación por sector, calculada fuera del sitio: [`docs/referencias/clustering_vs_sector.json`](referencias/clustering_vs_sector.json) |
+| 9 | Clustering jerárquico de activos | Desplegado (como clustering de carteras) | `clustering_carteras.html`, `13_clustering_carteras.json`, pruebas contra scipy | Agrupación por sector, visible en `clustering_carteras.html` (sección «Referencia ingenua»); cálculo de Python en [`docs/referencias/clustering_vs_sector.json`](referencias/clustering_vs_sector.json) |
 | 10 | Series de tiempo (ARIMA o volatilidad) | **No desplegado** | — | — |
 | 11 | Grafos de correlación con centralidad | **No desplegado** | — | — |
 | 12 | Regresión a 30 sesiones con banda | Existía en la línea base; se conserva | `regresion.html`, `06_regresores_precio_30d.json` | Persistencia del último precio (campo `mejora_vs_persistencia_pct`) |
@@ -26,7 +26,7 @@ El mayor obstáculo fue el tiempo, no una limitación técnica de fondo: los tre
 
 ## Lo que sí se midió contra su referencia
 
-- Clustering de activos contra la agrupación por sector (`python -m pipeline.referencia_sector`, misma distancia √(½(1−ρ)) y enlace promedio que el sitio, 26 activos, 21 sectores, 2 000 barajadas de sectores con semilla 2026). Al corte principal de 0,5 hay 9 grupos y el acuerdo con el sector es pequeño pero no es azar: ARI 0,107, NMI 0,729, probabilidad por azar 0,022. A 0,3 el NMI sube a 0,910 porque casi cada activo queda solo y hay un sector casi por activo (varios ETF son su propio sector), así que ese valor no dice nada; su ARI es −0,018. A 0,7 quedan 2 grupos y no se distingue del azar (ARI 0,004, probabilidad 0,691). **Limitación:** esta referencia vive en un archivo de `docs/` y no se muestra todavía en `clustering_carteras.html`, que es lo que la tabla 4 pide.
+- Clustering de activos contra la agrupación por sector (`python -m pipeline.referencia_sector`, misma distancia √(½(1−ρ)) y enlace promedio que el sitio, 26 activos, 21 sectores, 2 000 barajadas de sectores con semilla 2026). Al corte principal de 0,5 hay 9 grupos y el acuerdo con el sector es pequeño pero no es azar: ARI 0,107, NMI 0,729, probabilidad por azar 0,022. A 0,3 el NMI sube a 0,910 porque casi cada activo queda solo y hay un sector casi por activo (varios ETF son su propio sector), así que ese valor no dice nada; su ARI es −0,018. A 0,7 quedan 2 grupos y no se distingue del azar (ARI 0,004, probabilidad 0,691). La página `clustering_carteras.html` la muestra y la recalcula en el navegador con la matriz cargada (`referenciaSector` en `js/lib/clustering.js`); ARI, NMI y grupos coinciden con Python, y la probabilidad por azar sale algo distinta (0,026 en vez de 0,022 al corte 0,5) porque el navegador usa otro generador aleatorio con la misma semilla. En DataLab usa la matriz sintética, no la real.
 - Señal de texto: AUC 0,637 con intervalo del 95 % de 0,588 a 0,686, frente a 0,5 (azar). El AUC mide si el texto distingue el ánimo de los autores, no si anticipa el precio.
 - Prueba de permutación de la recomendación: 0 de 26 activos cambian al agregar el texto y la probabilidad es 1,000; el texto no cambia nada que el azar no cambie. Se publica tal como salió.
 - Validación prospectiva: no hay; 0 días de historial.

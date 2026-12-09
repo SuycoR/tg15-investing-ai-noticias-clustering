@@ -102,3 +102,39 @@ test("Más concentrada: la de menor ENC", () => {
   const lista = [{ id: "a", analisis: { metricas: { enc: 3 } } }, { id: "b", analisis: { metricas: { enc: 1.5 } } }, { id: "c", analisis: { metricas: { enc: 2 } } }];
   assert.equal(K.masConcentrada(lista).id, "b");
 });
+
+// ───── Referencia ingenua por sector (Tema 9): se compara con la calculada en Python (docs/referencias) ─────
+const real = leerJSON("data_real", "04_matriz_correlacion_covarianza.json");
+const universo = leerJSON("data_real", "10_dashboard_mercado.json");
+const refSector = leerJSON("docs", "referencias", "clustering_vs_sector.json");
+
+test("sector: ARI y NMI coinciden con scikit-learn y los grupos con scipy en cada corte", () => {
+  const sector = Object.fromEntries(universo.map(a => [a.ticker, a.sector]));
+  const R = K.referenciaSector(real.correlacion, real.tickers.map(t => sector[t]));
+  assert.equal(R.resultados.length, refSector.resultados.length);
+  R.resultados.forEach((r, i) => {
+    const e = refSector.resultados[i];
+    assert.equal(r.corte, e.corte);
+    assert.equal(r.grupos, e.grupos);
+    assert.equal(r.sectores, e.sectores);
+    cerca(r.ari, e.ari, 5e-5, "ARI al corte " + r.corte);
+    cerca(r.nmi, e.nmi, 5e-5, "NMI al corte " + r.corte);
+    cerca(r.p_azar, e.p_azar, 0.05, "probabilidad por azar al corte " + r.corte); // generadores distintos (numpy y mulberry32): con 2 000 barajadas cada estimación tiene un error de unos 0,01; 0,05 deja más de tres desviaciones de la diferencia
+  });
+});
+
+test("sector: ARI y NMI valen uno si las particiones son iguales y el ARI no depende de los nombres de las etiquetas", () => {
+  const a = ["x", "x", "y", "y", "z"], b = [3, 3, 7, 7, 1];
+  assert.equal(K.indiceRandAjustado(a, b), 1);
+  assert.equal(K.informacionMutuaNormalizada(a, b), 1);
+});
+
+test("sector: con bloques de correlación iguales a los sectores el acuerdo es total y el azar no lo alcanza; es determinista", () => {
+  const n = 9, sectores = [0, 0, 0, 1, 1, 1, 2, 2, 2];
+  const corr = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : sectores[i] === sectores[j] ? 0.9 : 0)));
+  const op = { cortes: [0.5], permutaciones: 300 };
+  const r1 = K.referenciaSector(corr, sectores, op), r2 = K.referenciaSector(corr, sectores, op);
+  assert.deepEqual(r1, r2);
+  assert.equal(r1.resultados[0].ari, 1);
+  assert.ok(r1.resultados[0].p_azar < 0.05);
+});

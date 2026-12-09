@@ -7,6 +7,7 @@
 (function (global) {
   "use strict";
   const L = global.EIALib = global.EIALib || {};
+  const prng = L.prng || (typeof require !== "undefined" ? require("./prng.js") : null);
 
   /** Cortes del dendrograma pedidos por la especificación del trabajo (sensibilidad) y el corte principal del reporte. */
   const CORTES = [0.3, 0.5, 0.7], CORTE_PRINCIPAL = 0.5;
@@ -197,9 +198,64 @@
     return lista.reduce((p, c) => (c.analisis.metricas.enc < p.analisis.metricas.enc ? c : p));
   }
 
+
+  /* ───── Referencia ingenua: agrupar por sector (Tema 9) ───── */
+  const PERMUTACIONES_SECTOR = 2000, SEMILLA_SECTOR = 2026;
+  const c2 = x => x * (x - 1) / 2;
+
+  /** Tabla de contingencia entre dos particiones (etiquetas cualesquiera). */
+  function contingencia(a, b) {
+    const ia = new Map(), ib = new Map(), celdas = new Map();
+    a.forEach((x, i) => {
+      if (!ia.has(x)) ia.set(x, ia.size);
+      if (!ib.has(b[i])) ib.set(b[i], ib.size);
+      const k = ia.get(x) + "|" + ib.get(b[i]);
+      celdas.set(k, (celdas.get(k) || 0) + 1);
+    });
+    const fa = new Array(ia.size).fill(0), fb = new Array(ib.size).fill(0);
+    a.forEach((x, i) => { fa[ia.get(x)]++; fb[ib.get(b[i])]++; });
+    return { celdas: [...celdas.entries()].map(([k, n]) => ({ i: +k.split("|")[0], j: +k.split("|")[1], n })), fa, fb };
+  }
+
+  /** Índice de Rand ajustado (igual que scikit-learn): 1 = misma partición, 0 = lo esperable al azar. */
+  function indiceRandAjustado(a, b) {
+    const n = a.length, { celdas, fa, fb } = contingencia(a, b);
+    const indice = suma(celdas.map(c => c2(c.n))), sa = suma(fa.map(c2)), sb = suma(fb.map(c2));
+    const esperado = sa * sb / c2(n), maximo = (sa + sb) / 2;
+    return maximo === esperado ? 1 : (indice - esperado) / (maximo - esperado);
+  }
+
+  /** Información mutua normalizada con la media aritmética de las entropías (igual que scikit-learn). */
+  function informacionMutuaNormalizada(a, b) {
+    const n = a.length, { celdas, fa, fb } = contingencia(a, b);
+    const H = f => -suma(f.map(x => (x / n) * Math.log(x / n)));
+    const ha = H(fa), hb = H(fb);
+    if (ha === 0 && hb === 0) return 1;
+    const mi = suma(celdas.map(c => (c.n / n) * Math.log((c.n * n) / (fa[c.i] * fb[c.j]))));
+    return mi / ((ha + hb) / 2);
+  }
+
+  /** Compara los grupos del dendrograma, a cada corte, con los sectores. Probabilidad por azar: barajando los sectores,
+      fracción de veces (con +1 en numerador y denominador) que el ARI iguala o supera al observado. Determinista (semilla). */
+  function referenciaSector(corr, sectores, opciones) {
+    const o = Object.assign({ cortes: CORTES, permutaciones: PERMUTACIONES_SECTOR, semilla: SEMILLA_SECTOR }, opciones || {});
+    const n = sectores.length, Z = enlace(distanciaCorrelacion(corr)), azar = prng.crearPRNG(o.semilla);
+    const resultados = o.cortes.map(h => {
+      const etiquetas = cortar(Z, n, h).etiquetas, ari = indiceRandAjustado(sectores, etiquetas);
+      let iguales = 0;
+      for (let r = 0; r < o.permutaciones; r++) if (indiceRandAjustado(azar.barajar(sectores), etiquetas) >= ari - TOL) iguales++;
+      return {
+        corte: h, grupos: Math.max.apply(null, etiquetas) + 1, sectores: new Set(sectores).size,
+        ari, nmi: informacionMutuaNormalizada(sectores, etiquetas), p_azar: (1 + iguales) / (1 + o.permutaciones)
+      };
+    });
+    return { activos: n, permutaciones: o.permutaciones, semilla: o.semilla, resultados };
+  }
+
   const api = {
     CORTES, CORTE_PRINCIPAL, PESO_MINIMO, MIN_ACTIVOS, GRUPOS_MAYORES, METRICAS, UMBRALES, distanciaCorrelacion, enlace, ordenHojas, cortar, cofenetica,
-    correlacionCofenetica, pearson, silueta, nivel, seleccionar, analizar, masConcentrada
+    correlacionCofenetica, pearson, silueta, nivel, seleccionar, analizar, masConcentrada,
+    indiceRandAjustado, informacionMutuaNormalizada, referenciaSector
   };
   L.clustering = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

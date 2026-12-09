@@ -10,6 +10,7 @@
   const K = (global.EIALib && global.EIALib.clustering) || require("./lib/clustering.js");
   const ARCHIVOS = { c04: "04_matriz_correlacion_covarianza.json", c07: "07_optimizador_markowitz_nsga.json", c08: "08_portafolios_3_niveles_riesgo.json", c13: "13_patrones_y_parametros.json" };
   const ARCHIVO_CONTRATO = "13_clustering_carteras.json", PESO_TOTAL = 1; // los pesos de una cartera se normalizan para sumar 1
+  const ALFA_SECTOR = 0.05; // por debajo de este valor el acuerdo con el sector se declara mayor que el azar
   const ID_IGUAL = "uniforme_26", ID_PROPIA = "propia", ID_DEFECTO = "conservador";
   const COMPARADAS = ["conservador", "moderado", "agresivo", "markowitz"]; // «Comparar las 4 carteras»; la de pesos iguales va de referencia
   const SIMBOLO_NIVEL = { bien: "✔", medio: "◐", alerta: "✖" }; // palabra + símbolo, nunca solo color (▲/▼ quedan para SUBE/BAJA)
@@ -358,6 +359,34 @@
     $("#comparar").textContent = t("clustering_carteras.comparar");
   }
 
+  /** Referencia ingenua (Tema 9): ¿los grupos del dendrograma son solo los sectores? Se calcula con la matriz cargada. */
+  function pintarSector() {
+    const sector = Object.fromEntries(D.universo.map(a => [a.ticker, a.sector]));
+    const caja = $("#sector");
+    if (D.mat.tickers.some(tk => !sector[tk])) { caja.hidden = true; return; }
+    const R = K.referenciaSector(D.mat.correlacion, D.mat.tickers.map(tk => sector[tk]));
+    const P = R.resultados.find(r => r.corte === K.CORTE_PRINCIPAL);
+    const mejorQueAzar = P.ari > 0 && P.p_azar < ALFA_SECTOR;
+    caja.hidden = false;
+    caja.innerHTML = `<h2 id="h-sector">${esc(t("clustering_carteras.sector_titulo"))}</h2>
+<p>${esc(t("clustering_carteras.sector_intro", { n: R.activos }))}</p>
+<div id="tabla-sector"></div>
+<p>${esc(t("clustering_carteras.sector_lectura", { corte: num(P.corte, 1), k: P.grupos, s: P.sectores, ari: num(P.ari, 3), nmi: num(P.nmi, 3), p: num(P.p_azar, 3) }))} ${esc(t(mejorQueAzar ? "clustering_carteras.sector_mejor" : "clustering_carteras.sector_azar"))}</p>
+<p class="mut">${esc(t("clustering_carteras.sector_nota", { barajadas: EIA.fmt.ent(R.permutaciones), semilla: String(R.semilla) }))}</p>`;
+    EIA.ui.tabla($("#tabla-sector"), {
+      id: "sector-tabla", titulo: t("clustering_carteras.sector_caption"),
+      columnas: [
+        { clave: "corte", titulo: t("clustering_carteras.col_corte"), tipo: "texto", valor: f => num(f.corte, 1), fmt: v => esc(v) },
+        { clave: "grupos", titulo: t("clustering_carteras.col_k"), tipo: "num", fmt: v => esc(EIA.fmt.ent(v)) },
+        { clave: "sectores", titulo: t("clustering_carteras.col_sectores"), tipo: "num", fmt: v => esc(EIA.fmt.ent(v)) },
+        { clave: "ari", titulo: t("clustering_carteras.col_ari"), tipo: "num", fmt: v => esc(num(v, 3)) },
+        { clave: "nmi", titulo: t("clustering_carteras.col_nmi"), tipo: "num", fmt: v => esc(num(v, 3)) },
+        { clave: "p_azar", titulo: t("clustering_carteras.col_azar"), tipo: "num", fmt: v => esc(num(v, 3)) }
+      ],
+      filas: R.resultados, claveFila: f => String(f.corte)
+    });
+  }
+
   function pintarHonestidad() {
     $("#honestidad").innerHTML = `<h2>${esc(t("clustering_carteras.honestidad_titulo"))}</h2>
 <p>${esc(t("clustering_carteras.honestidad_p1", { sil: num(K.UMBRALES.silueta.medio), bien: num(K.UMBRALES.silueta.bien) }))}</p>
@@ -376,6 +405,7 @@
     pintarEditor();
     pintarReporte();
     pintarComparacion();
+    pintarSector();
     pintarHonestidad();
   }
 
