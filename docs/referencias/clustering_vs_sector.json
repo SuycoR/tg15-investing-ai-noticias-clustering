@@ -1,0 +1,34 @@
+{
+  "referencia": "Agrupación por sector (Tema 9)",
+  "metodo": "distancia √(½(1−ρ)), enlace promedio; ARI y NMI contra el sector; probabilidad por barajar sectores",
+  "semilla": 2026,
+  "permutaciones": 2000,
+  "activos": 26,
+  "fuente": "04_matriz_correlacion_covarianza.json y 01_universo_tickers.json",
+  "resultados": [
+    {
+      "corte": 0.3,
+      "grupos": 22,
+      "sectores": 21,
+      "ari": -0.0183,
+      "nmi": 0.9096,
+      "p_azar": 1.0
+    },
+    {
+      "corte": 0.5,
+      "grupos": 9,
+      "sectores": 21,
+      "ari": 0.1066,
+      "nmi": 0.7291,
+      "p_azar": 0.022
+    },
+    {
+      "corte": 0.7,
+      "grupos": 2,
+      "sectores": 21,
+      "ari": 0.0037,
+      "nmi": 0.1047,
+      "p_azar": 0.6912
+    }
+  ]
+}
