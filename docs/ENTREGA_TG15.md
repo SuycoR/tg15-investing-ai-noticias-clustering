@@ -41,7 +41,8 @@ TG15_GrupoX/
 
 ## Preguntar al profesor
 
-- Tamaño del grupo: el curso habla de 10 integrantes y el PDF de 3 a 4.
+(El tamaño del grupo, 10 integrantes frente a los 3 a 4 del PDF, ya lo conoce el profesor: no hace falta preguntarlo.)
+
 - Formato exacto del encabezado BATD de los `.puml` (hoy llevan un encabezado simple y una nota de pendiente).
 - Qué es la «invitación de verificación» de la fila de entrega.
 
