@@ -48,4 +48,4 @@ TG15_GrupoX/
 
 ## Estado de QA al entregar
 
-Todo está en verde salvo `test_cortes`, que falla por un desfase de cortes mensuales explicado en el README. No se relajó la prueba. Si la ejecución `incremental` de Actions termina bien, el desfase se corrige solo y esta nota sobra.
+QA en verde (`secretos`, `pruebas` y `e2e`) sobre los datos publicados por la ejecución `incremental`, que corrigió el desfase de cortes mensuales. La prueba `test_cortes` no se relajó.
