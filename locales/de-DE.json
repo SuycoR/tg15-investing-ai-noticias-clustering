@@ -1680,7 +1680,27 @@
     "vacio_titulo_aceptadas": "Noch keine angenommen",
     "vacio_aceptadas": "Wenn Sie eine Empfehlung annehmen, kommt das Wertpapier auf Ihre Watchlist und Sie können es ins Trading übernehmen.",
     "vacio_titulo_descartadas": "Keine verworfen",
-    "vacio_descartadas": "Was Sie verwerfen, bleibt hier und lässt sich wiederherstellen."
+    "vacio_descartadas": "Was Sie verwerfen, bleibt hier und lässt sich wiederherstellen.",
+    "texto": {
+      "titulo": "Mit dem Textsignal",
+      "intro": "Das Textsignal ({archivo}) ist ein viertes Signal mit schriftlicher Regel: STEIGT bei {n3} oder mehr STEIGT-Stimmen von {n4}, FÄLLT bei {n1} oder weniger und bei {n2} gegen {n2} entscheiden die Klassifikatoren. Die Empfehlung bleibt ausschließlich STEIGT oder FÄLLT.",
+      "sin_datos": "Das Textsignal gibt es nur mit echten Daten ({archivo}); mit den DataLab-Daten gilt die Drei-Signale-Regel.",
+      "resultado": "{cambian} von {total} Empfehlungen ändern sich durch den Text.",
+      "permutacion": "Permutationstest mit {barajadas} Mischungen: Wahrscheinlichkeit {p}. Im Mittel würde ein Text ohne Bezug zum Wert {media} Empfehlungen ändern.",
+      "lectura_azar": "Die beobachtete Änderung übertrifft den Zufall nicht (Wahrscheinlichkeit über {alfa}): Der Text liefert keinen vom Rauschen unterscheidbaren Unterschied.",
+      "lectura_supera": "Die beobachtete Änderung ist zufällig selten (Wahrscheinlichkeit von {alfa} oder weniger).",
+      "caption": "Empfehlung je Wert mit drei und mit vier Signalen",
+      "col_activo": "Wert",
+      "col_apoyan": "Stützende Signale",
+      "col_texto": "Textsignal",
+      "col_tres": "Mit drei Signalen",
+      "col_cuatro": "Mit vier Signalen",
+      "col_cambia": "Ändert sich?",
+      "apoyan_de": "{n} von {de}",
+      "si": "Ja",
+      "no": "Nein",
+      "desempate": "Entscheid durch die Klassifikatoren"
+    }
   },
   "menu": {
     "titulo": "Aktionen für {ticker}",

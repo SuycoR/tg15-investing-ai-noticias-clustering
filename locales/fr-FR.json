@@ -1680,7 +1680,27 @@
     "vacio_titulo_aceptadas": "Vous n’en avez encore accepté aucune",
     "vacio_aceptadas": "Quand vous acceptez une recommandation, l’actif rejoint votre watchlist et vous pouvez le passer au Trading.",
     "vacio_titulo_descartadas": "Vous n’en avez écarté aucune",
-    "vacio_descartadas": "Ce que vous écartez reste ici et peut être récupéré."
+    "vacio_descartadas": "Ce que vous écartez reste ici et peut être récupéré.",
+    "texto": {
+      "titulo": "Avec le signal de texte",
+      "intro": "Le signal de texte ({archivo}) est un quatrième signal avec une règle écrite : HAUSSE avec {n3} votes HAUSSE ou plus sur {n4}, BAISSE avec {n1} ou moins et, à {n2} contre {n2}, les classificateurs tranchent. La recommandation reste uniquement HAUSSE ou BAISSE.",
+      "sin_datos": "Le signal de texte n'existe qu'avec des données réelles ({archivo}) ; avec les données DataLab, la règle des trois signaux s'applique.",
+      "resultado": "{cambian} recommandations sur {total} changent avec le texte.",
+      "permutacion": "Test de permutation avec {barajadas} permutations : probabilité {p}. En moyenne, un texte sans lien avec l'actif changerait {media} recommandations.",
+      "lectura_azar": "Le changement observé ne dépasse pas le hasard (probabilité supérieure à {alfa}) : le texte n'apporte pas de différence distinguable du bruit.",
+      "lectura_supera": "Le changement observé est rare par hasard (probabilité de {alfa} ou moins).",
+      "caption": "Recommandation par actif avec trois et avec quatre signaux",
+      "col_activo": "Actif",
+      "col_apoyan": "Signaux favorables",
+      "col_texto": "Signal de texte",
+      "col_tres": "Avec trois signaux",
+      "col_cuatro": "Avec quatre signaux",
+      "col_cambia": "Change ?",
+      "apoyan_de": "{n} sur {de}",
+      "si": "Oui",
+      "no": "Non",
+      "desempate": "départage par les classificateurs"
+    }
   },
   "menu": {
     "titulo": "Actions pour {ticker}",

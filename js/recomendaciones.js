@@ -6,6 +6,10 @@
      3) tendencia del último mes (10): variación de 1 mes mayor que cero.
    Fuerza: alta si coinciden las tres y la banda p10–p90 no incluye el precio actual; media si coinciden tres con la
    banda que lo incluye, o dos sin ella; baja si coinciden dos y la banda incluye el precio.
+   Con la señal de texto (12_senal_texto.json, solo en datos reales) hay una CUARTA señal y otra regla escrita (Tema 15, Misión 3):
+     SUBE con 3 o más votos SUBE de 4, BAJA con 1 o menos, y con 2 contra 2 desempatan los clasificadores. La fuerza es cuántas
+     de las 4 señales apoyan la dirección final. La prueba de permutación baraja la señal de texto entre los activos y cuenta
+     cuántas recomendaciones cambiaría un texto sin relación con el activo, para saber si el cambio observado supera al azar.
    El perfil de riesgo (Perfil) solo agrega una advertencia por volatilidad; nunca cambia la dirección. Los umbrales se
    derivan del universo (tercios de la volatilidad anual del archivo 10) y se muestran con su cifra.
    Estructura del módulo de referencia (js/clasificacion.js): modelo de vista puro + pintado + EIA.modulo. */
@@ -19,6 +23,12 @@
   const ARCHIVO_SENAL = { clasificadores: "05", regresion: "06", tendencia: "10" };
   const FUERZAS = ["alta", "media", "baja"];
   const ESTADOS = ["pendientes", "aceptadas", "descartadas"];
+  const ARCHIVO_TEXTO = "12_senal_texto.json";
+  const BARAJADAS = 2000;     // barajadas de la prueba de permutación (Tema 15, Misión 3, parte A)
+  const ALFA = 0.05;          // convención del módulo: la permutación «supera al azar» con probabilidad ≤ ALFA
+  const NUM_SENALES = 4;      // clasificadores, regresión, tendencia y texto
+  const VOTOS_PARA_SUBIR = 3; // de 4 señales; con 1 o menos gana BAJA y con 2 contra 2 desempatan los clasificadores
+  const prng = (global.EIALib && global.EIALib.prng) || require("./lib/prng.js");
 
   /* ═════════════ Modelo de vista (puro) ═════════════ */
 
@@ -51,6 +61,44 @@
     const fuerza = aFavor.length === 3 ? (cruza ? "media" : "alta") : (cruza ? "baja" : "media");
     return { direccion, fuerza, aFavor, enContra, cruza, disponibles: s.length };
   }
+  /** Cuarta señal: el lado de la señal de texto (12) frente a la mediana del universo. null si el archivo no trae el activo. */
+  function senalTexto(ticker, c12) {
+    const x = c12 && c12.senal && c12.senal.find(y => y.ticker === ticker);
+    return x ? { id: "texto", dir: x.lado, prob: x.prob_texto, mensajes: x.mensajes } : null;
+  }
+  /** Regla de cuatro señales. Devuelve null si falta alguna (entonces vale la regla de tres). Siempre SUBE o BAJA. */
+  function recomendar4(clasif, regr, tend, texto) {
+    const lista = [clasif, regr, tend, texto];
+    if (lista.some(x => !x)) return null;
+    const votosSube = lista.filter(x => x.dir === "SUBE").length;
+    const direccion = votosSube >= VOTOS_PARA_SUBIR ? "SUBE" : votosSube === 2 ? clasif.dir : "BAJA";
+    return { direccion, votosSube, apoyan: lista.filter(x => x.dir === direccion).length, de: lista.length, desempate: votosSube === 2 };
+  }
+  /** Por activo: la recomendación de tres señales, la de cuatro y si el texto la cambió. D = {c10, c05, c06, c12}. */
+  function integrarTexto(D) {
+    const filas = D.c10.map(a => {
+      const [clasif, regr, tend] = senales(a.ticker, D.c05, D.c06, D.c10), texto = senalTexto(a.ticker, D.c12);
+      const rec3 = recomendar([clasif, regr, tend]).direccion, rec4 = recomendar4(clasif, regr, tend, texto);
+      return { ticker: a.ticker, clasif, regr, tend, texto, rec3, rec4, cambia: !!(rec3 && rec4 && rec3 !== rec4.direccion) };
+    });
+    return { filas, cambian: filas.filter(f => f.cambia).length, evaluables: filas.filter(f => f.rec3 && f.rec4).length };
+  }
+  /** Prueba de permutación: ¿cuántas recomendaciones cambiaría un texto sin relación con el activo? Baraja la señal de texto
+      entre los activos `remuestras` veces (semilla fija) y calcula la fracción de barajadas con tantos o más cambios que
+      el texto real. Una probabilidad alta dice que el cambio observado no supera al azar. */
+  function permutacion(D, remuestras, semilla) {
+    const n = remuestras == null ? BARAJADAS : remuestras, { filas, cambian } = integrarTexto(D);
+    const base = filas.filter(f => f.rec3 && f.clasif && f.regr && f.tend && f.texto), gen = prng.crearPRNG(semilla);
+    const textos = base.map(f => f.texto);
+    let iguales = 0, suma = 0;
+    for (let i = 0; i < n; i++) {
+      const b = gen.barajar(textos);
+      const c = base.reduce((acc, f, k) => acc + (recomendar4(f.clasif, f.regr, f.tend, b[k]).direccion !== f.rec3 ? 1 : 0), 0);
+      suma += c;
+      if (c >= cambian) iguales++;
+    }
+    return { observado: cambian, barajadas: n, probabilidad: n ? iguales / n : null, media_azar: n ? suma / n : null, activos: base.length };
+  }
   /** Umbrales de volatilidad por perfil, derivados del universo: Conservador hasta el primer tercio, Moderado hasta el
       segundo, Agresivo sin límite. c10 = activos del archivo 10. */
   function umbralesPerfil(c10) {
@@ -79,7 +127,7 @@
     return { tarjetas, cuentas, umbrales, sinRecomendacion: D.c10.length - todas.length };
   }
 
-  const Recomendaciones = { senales, recomendar, umbralesPerfil, fueraDePerfil, estadoDe, modeloVista, SENALES, FUERZAS, ESTADOS, ARCHIVOS };
+  const Recomendaciones = { senales, recomendar, senalTexto, recomendar4, integrarTexto, permutacion, BARAJADAS, VOTOS_PARA_SUBIR, NUM_SENALES, ALFA, ARCHIVO_TEXTO, umbralesPerfil, fueraDePerfil, estadoDe, modeloVista, SENALES, FUERZAS, ESTADOS, ARCHIVOS };
   if (typeof module !== "undefined" && module.exports) module.exports = Recomendaciones;
   if (typeof document === "undefined") return;
   global.Recomendaciones = Recomendaciones;
@@ -120,6 +168,34 @@
 <p>${esc(t("recomendaciones.regla_perfil", { conservador: pct(u.Conservador), moderado: pct(u.Moderado) }))} ${esc(perfil)}${nivel ? "" : ` <a href="perfil.html#h-riesgo">${esc(t("recomendaciones.perfil_completar"))}</a>`}</p>
 ${mv.sinRecomendacion ? `<p class="mut">${esc(t("recomendaciones.sin_recomendacion", { n: mv.sinRecomendacion }))}</p>` : ""}</details>`;
     $("details", $("#regla")).addEventListener("toggle", e => EIA.estado.set("eia_reco_regla", e.target.open));
+  }
+
+  /** Bloque «Con la señal de texto»: regla de cuatro señales, activos que cambian y prueba de permutación. Solo con datos reales. */
+  function pintarTexto() {
+    const caja = $("#texto");
+    if (!D.c12) { caja.hidden = false; caja.innerHTML = `<h2 id="h-texto">${esc(t("recomendaciones.texto.titulo"))}</h2><p class="mut">${esc(t("recomendaciones.texto.sin_datos", { archivo: ARCHIVO_TEXTO }))}</p>`; return; }
+    const integ = integrarTexto(D), perm = permutacion(D, BARAJADAS, prng.SEMILLA);
+    const n = { n1: EIA.fmt.ent(VOTOS_PARA_SUBIR - 2), n2: EIA.fmt.ent(NUM_SENALES / 2), n3: EIA.fmt.ent(VOTOS_PARA_SUBIR), n4: EIA.fmt.ent(NUM_SENALES) };
+    caja.hidden = false;
+    caja.innerHTML = `<h2 id="h-texto">${esc(t("recomendaciones.texto.titulo"))}</h2>
+<p>${esc(t("recomendaciones.texto.intro", Object.assign({ archivo: ARCHIVO_TEXTO }, n)))}</p>
+<p><strong>${esc(t("recomendaciones.texto.resultado", { cambian: EIA.fmt.ent(integ.cambian), total: EIA.fmt.ent(integ.evaluables) }))}</strong></p>
+<p>${esc(t("recomendaciones.texto.permutacion", { barajadas: EIA.fmt.ent(perm.barajadas), p: EIA.fmt.num(perm.probabilidad, 3), media: EIA.fmt.num(perm.media_azar, 2) }))}
+${esc(t(perm.probabilidad <= ALFA ? "recomendaciones.texto.lectura_supera" : "recomendaciones.texto.lectura_azar", { alfa: EIA.fmt.num(ALFA, 2) }))}</p>
+<div id="tabla-texto"></div>`;
+    EIA.ui.tabla($("#tabla-texto"), {
+      id: "tabla-texto-t", titulo: t("recomendaciones.texto.caption"),
+      columnas: [
+        { clave: "ticker", titulo: t("recomendaciones.texto.col_activo"), tipo: "texto", ordenable: true, fmt: v => `<bdi>${esc(v)}</bdi>` },
+        { clave: "apoyan", titulo: t("recomendaciones.texto.col_apoyan"), tipo: "num", ordenable: true, valor: f => f.rec4 ? f.rec4.apoyan : 0,
+          fmt: (v, f) => esc(t("recomendaciones.texto.apoyan_de", { n: EIA.fmt.ent(v), de: EIA.fmt.ent(NUM_SENALES) })) + (f.rec4 && f.rec4.desempate ? ` · ${esc(t("recomendaciones.texto.desempate"))}` : "") },
+        { clave: "texto", titulo: t("recomendaciones.texto.col_texto"), tipo: "texto", valor: f => f.texto ? f.texto.dir : "", fmt: v => v ? EIA.ui.chipSenal(v) : "" },
+        { clave: "rec3", titulo: t("recomendaciones.texto.col_tres"), tipo: "texto", valor: f => f.rec3 || "", fmt: v => v ? EIA.ui.chipSenal(v) : "" },
+        { clave: "rec4", titulo: t("recomendaciones.texto.col_cuatro"), tipo: "texto", valor: f => f.rec4 ? f.rec4.direccion : "", fmt: v => v ? EIA.ui.chipSenal(v) : "" },
+        { clave: "cambia", titulo: t("recomendaciones.texto.col_cambia"), tipo: "texto", valor: f => t(f.cambia ? "recomendaciones.texto.si" : "recomendaciones.texto.no"), fmt: v => esc(v) }
+      ],
+      filas: integ.filas, claveFila: f => f.ticker
+    });
   }
 
   function tarjeta(x, elegida) {
@@ -199,6 +275,7 @@ ${mv.sinRecomendacion ? `<p class="mut">${esc(t("recomendaciones.sin_recomendaci
     EIA.ruta.titulo(EIA.ruta.get("t") || null);
     enlazar();
     pintarLista();
+    pintarTexto();
     const elegida = $(".reco.elegida");
     if (elegida) elegida.scrollIntoView({ block: "center" });
   }
@@ -208,10 +285,10 @@ ${mv.sinRecomendacion ? `<p class="mut">${esc(t("recomendaciones.sin_recomendaci
     async cargar() {
       // 10 es imprescindible; 05 y 06 pueden faltar en una publicación real parcial (entonces quedan menos señales)
       const opcional = n => EIA.datos(ARCHIVOS[n]).catch(() => null);
-      const [c10, c05, c06, meta] = await EIA.todos([EIA.universo(), opcional("c05"), opcional("c06"), EIA.meta()]);
+      const [c10, c05, c06, meta, c12] = await EIA.todos([EIA.universo(), opcional("c05"), opcional("c06"), EIA.meta(), EIA.modo() === "real" ? EIA.datos(ARCHIVO_TEXTO).catch(() => null) : null]);
       // h: horizonte de la regresión en sesiones, leído de 06 (fechas_pronostico), nunca escrito a mano
       const h = c06 && c06.fechas_pronostico ? c06.fechas_pronostico.length : null;
-      return { c10, c05, c06, h, corte: (EIA.modo() === "real" && EIA.corte()) || meta.fecha_corte || null };
+      return { c10, c05, c06, c12, h, corte: (EIA.modo() === "real" && EIA.corte()) || meta.fecha_corte || null };
     },
     pintar
   });

@@ -19,6 +19,7 @@
 <body data-page="recomendaciones">
 <script src="js/lib/i18n-calidad.js"></script>
 <script src="js/lib/estadistica.js"></script>
+<script src="js/lib/prng.js"></script>
 <script src="js/common.js"></script>
 <main>
 <h1 data-i18n="recomendaciones.titulo">Recomendaciones</h1>
@@ -29,6 +30,7 @@
   <h2 id="h-regla" data-i18n="recomendaciones.como_titulo">Cómo se decide</h2>
   <div id="regla" class="reserva regla-caja"></div>
 </section>
+<section class="card" id="texto" aria-labelledby="h-texto" hidden></section>
 <section aria-labelledby="h-lista">
   <h2 id="h-lista" class="sr" data-i18n="recomendaciones.lista_titulo">Recomendaciones por activo</h2>
   <div class="reco-filtros"><span class="rotulo" id="rot-estado" data-i18n="recomendaciones.filtro">Mostrar</span><div id="filtro-estado"></div></div>

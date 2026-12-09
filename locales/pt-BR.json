@@ -1680,7 +1680,27 @@
     "vacio_titulo_aceptadas": "Você ainda não aceitou nenhuma",
     "vacio_aceptadas": "Ao aceitar uma recomendação, o ativo vai para sua watchlist e você pode levá-lo ao Trading.",
     "vacio_titulo_descartadas": "Você não descartou nenhuma",
-    "vacio_descartadas": "O que você descartar fica aqui e pode ser recuperado."
+    "vacio_descartadas": "O que você descartar fica aqui e pode ser recuperado.",
+    "texto": {
+      "titulo": "Com o sinal de texto",
+      "intro": "O sinal de texto ({archivo}) é um quarto sinal com uma regra escrita: SOBE com {n3} ou mais votos SOBE de {n4}, CAI com {n1} ou menos e, com {n2} contra {n2}, os classificadores desempatam. A recomendação continua sendo apenas SOBE ou CAI.",
+      "sin_datos": "O sinal de texto só existe com dados reais ({archivo}); com os dados do DataLab vale a regra de três sinais.",
+      "resultado": "{cambian} de {total} recomendações mudam ao adicionar o texto.",
+      "permutacion": "Teste de permutação com {barajadas} embaralhamentos: probabilidade {p}. Em média, um texto sem relação com o ativo mudaria {media} recomendações.",
+      "lectura_azar": "A mudança observada não supera o acaso (probabilidade maior que {alfa}): o texto não traz uma diferença distinguível do ruído.",
+      "lectura_supera": "A mudança observada é rara por acaso (probabilidade de {alfa} ou menos).",
+      "caption": "Recomendação por ativo com três e com quatro sinais",
+      "col_activo": "Ativo",
+      "col_apoyan": "Sinais que apoiam",
+      "col_texto": "Sinal de texto",
+      "col_tres": "Com três sinais",
+      "col_cuatro": "Com quatro sinais",
+      "col_cambia": "Muda?",
+      "apoyan_de": "{n} de {de}",
+      "si": "Sim",
+      "no": "Não",
+      "desempate": "desempate pelos classificadores"
+    }
   },
   "menu": {
     "titulo": "Ações para {ticker}",

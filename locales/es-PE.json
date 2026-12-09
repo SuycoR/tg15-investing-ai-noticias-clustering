@@ -1653,7 +1653,27 @@
     "vacio_titulo_aceptadas": "Aún no aceptaste ninguna",
     "vacio_aceptadas": "Al aceptar una recomendación, el activo pasa a tu watchlist y puedes llevarlo a Trading.",
     "vacio_titulo_descartadas": "No descartaste ninguna",
-    "vacio_descartadas": "Lo que descartes queda aquí y se puede recuperar."
+    "vacio_descartadas": "Lo que descartes queda aquí y se puede recuperar.",
+    "texto": {
+      "titulo": "Con la señal de texto",
+      "intro": "La señal de texto ({archivo}) es una cuarta señal con una regla escrita: SUBE con {n3} o más votos SUBE de {n4}, BAJA con {n1} o menos y, con {n2} contra {n2}, desempatan los clasificadores. La recomendación sigue siendo solo SUBE o BAJA.",
+      "sin_datos": "La señal de texto solo existe con datos reales ({archivo}); con los datos de DataLab rige la regla de tres señales.",
+      "resultado": "{cambian} de {total} recomendaciones cambian al agregar el texto.",
+      "permutacion": "Prueba de permutación con {barajadas} barajadas: probabilidad {p}. En promedio, un texto sin relación con el activo cambiaría {media} recomendaciones.",
+      "lectura_azar": "El cambio observado no supera al azar (probabilidad mayor que {alfa}): el texto no aporta una diferencia que se distinga del ruido.",
+      "lectura_supera": "El cambio observado es poco frecuente por azar (probabilidad de {alfa} o menos).",
+      "caption": "Recomendación por activo con tres y con cuatro señales",
+      "col_activo": "Activo",
+      "col_apoyan": "Señales que apoyan",
+      "col_texto": "Señal de texto",
+      "col_tres": "Con tres señales",
+      "col_cuatro": "Con cuatro señales",
+      "col_cambia": "¿Cambia?",
+      "apoyan_de": "{n} de {de}",
+      "si": "Sí",
+      "no": "No",
+      "desempate": "desempate por clasificadores"
+    }
   },
   "menu": {
     "titulo": "Acciones para {ticker}",

@@ -1672,7 +1672,27 @@
     "vacio_titulo_aceptadas": "You haven’t accepted any yet",
     "vacio_aceptadas": "When you accept a recommendation, the asset goes to your watchlist and you can take it to Trading.",
     "vacio_titulo_descartadas": "You haven’t dismissed any",
-    "vacio_descartadas": "Whatever you dismiss stays here and can be restored."
+    "vacio_descartadas": "Whatever you dismiss stays here and can be restored.",
+    "texto": {
+      "titulo": "With the text signal",
+      "intro": "The text signal ({archivo}) is a fourth signal with a written rule: UP with {n3} or more UP votes out of {n4}, DOWN with {n1} or fewer and, at {n2} against {n2}, the classifiers break the tie. The recommendation is still only UP or DOWN.",
+      "sin_datos": "The text signal only exists with real data ({archivo}); with DataLab data the three-signal rule applies.",
+      "resultado": "{cambian} of {total} recommendations change when the text is added.",
+      "permutacion": "Permutation test with {barajadas} shuffles: probability {p}. On average, text unrelated to the asset would change {media} recommendations.",
+      "lectura_azar": "The observed change does not exceed chance (probability above {alfa}): the text adds no difference that can be told apart from noise.",
+      "lectura_supera": "The observed change is rare under chance (probability of {alfa} or less).",
+      "caption": "Recommendation per asset with three and with four signals",
+      "col_activo": "Asset",
+      "col_apoyan": "Supporting signals",
+      "col_texto": "Text signal",
+      "col_tres": "With three signals",
+      "col_cuatro": "With four signals",
+      "col_cambia": "Changes?",
+      "apoyan_de": "{n} of {de}",
+      "si": "Yes",
+      "no": "No",
+      "desempate": "tie broken by classifiers"
+    }
   },
   "menu": {
     "titulo": "Actions for {ticker}",

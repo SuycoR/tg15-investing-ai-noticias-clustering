@@ -1648,7 +1648,27 @@
     "vacio_titulo_aceptadas": "你还没有接受任何推荐",
     "vacio_aceptadas": "接受推荐后，资产会进入你的自选列表，并可带到交易。",
     "vacio_titulo_descartadas": "你还没有忽略任何推荐",
-    "vacio_descartadas": "忽略的推荐会留在这里，可以恢复。"
+    "vacio_descartadas": "忽略的推荐会留在这里，可以恢复。",
+    "texto": {
+      "titulo": "加入文本信号后",
+      "intro": "文本信号（{archivo}）是带有书面规则的第四个信号：{n4}个信号中有{n3}个或更多投“上涨”则为上涨，{n1}个或更少则为下跌，{n2}对{n2}时由分类器决定。建议仍然只有“上涨”或“下跌”。",
+      "sin_datos": "文本信号只在真实数据（{archivo}）下存在；使用DataLab数据时适用三信号规则。",
+      "resultado": "加入文本后，{total}条建议中有{cambian}条发生变化。",
+      "permutacion": "{barajadas}次洗牌的置换检验：概率为{p}。平均而言，与资产无关的文本会改变{media}条建议。",
+      "lectura_azar": "观察到的变化没有超过随机水平（概率大于{alfa}）：文本没有带来能与噪声区分的差异。",
+      "lectura_supera": "观察到的变化在随机情况下很少出现（概率为{alfa}或更低）。",
+      "caption": "按资产列出的三信号与四信号建议",
+      "col_activo": "资产",
+      "col_apoyan": "支持的信号",
+      "col_texto": "文本信号",
+      "col_tres": "三个信号",
+      "col_cuatro": "四个信号",
+      "col_cambia": "是否变化？",
+      "apoyan_de": "{de}个中的{n}个",
+      "si": "是",
+      "no": "否",
+      "desempate": "由分类器决定"
+    }
   },
   "menu": {
     "titulo": "{ticker} 的操作",

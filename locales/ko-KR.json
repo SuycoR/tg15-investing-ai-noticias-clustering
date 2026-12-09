@@ -1648,7 +1648,27 @@
     "vacio_titulo_aceptadas": "아직 수락한 추천이 없습니다",
     "vacio_aceptadas": "추천을 수락하면 자산이 관심 목록에 들어가고 트레이딩으로 옮길 수 있습니다.",
     "vacio_titulo_descartadas": "넘긴 추천이 없습니다",
-    "vacio_descartadas": "넘긴 추천은 여기 남고 되살릴 수 있습니다."
+    "vacio_descartadas": "넘긴 추천은 여기 남고 되살릴 수 있습니다.",
+    "texto": {
+      "titulo": "텍스트 신호를 더하면",
+      "intro": "텍스트 신호({archivo})는 명문화된 규칙을 가진 네 번째 신호입니다. {n4}표 중 '상승'이 {n3}표 이상이면 상승, {n1}표 이하면 하락, {n2} 대 {n2}이면 분류기가 결정합니다. 추천은 여전히 '상승' 또는 '하락'뿐입니다.",
+      "sin_datos": "텍스트 신호는 실제 데이터({archivo})가 있을 때만 존재합니다. DataLab 데이터에서는 세 신호 규칙이 적용됩니다.",
+      "resultado": "텍스트를 더하면 {total}개 추천 중 {cambian}개가 바뀝니다.",
+      "permutacion": "{barajadas}번 섞은 순열 검정: 확률 {p}. 평균적으로 자산과 무관한 텍스트는 추천 {media}개를 바꿉니다.",
+      "lectura_azar": "관측된 변화는 우연을 넘지 않습니다(확률이 {alfa}보다 큼). 텍스트는 잡음과 구별되는 차이를 만들지 못합니다.",
+      "lectura_supera": "관측된 변화는 우연으로는 드뭅니다(확률 {alfa} 이하).",
+      "caption": "자산별 추천: 세 신호와 네 신호",
+      "col_activo": "자산",
+      "col_apoyan": "지지하는 신호",
+      "col_texto": "텍스트 신호",
+      "col_tres": "세 신호",
+      "col_cuatro": "네 신호",
+      "col_cambia": "바뀌나요?",
+      "apoyan_de": "{de}개 중 {n}개",
+      "si": "예",
+      "no": "아니요",
+      "desempate": "분류기가 동률을 결정"
+    }
   },
   "menu": {
     "titulo": "{ticker} 작업",
