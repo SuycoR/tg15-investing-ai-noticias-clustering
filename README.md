@@ -287,6 +287,8 @@ El sistema **no incluye modelos econométricos de series de tiempo** (por ejempl
 | **Recomendaciones** | Una sugerencia educativa por activo con su fuerza, las señales en contra y una advertencia según tu perfil de riesgo |
 | **Optimizador** | Markowitz, NSGA-II y NSGA-III (con CVaR), composición de cada cartera y paso a Trading |
 | **Portafolios** | Tres niveles de riesgo con la razón de cada activo |
+| **Clustering de carteras** | Dendrograma, grupos y siete métricas de diversificación por cartera, con sensibilidad al corte, comparación y reporte descargable |
+| **Noticias y señal de texto** | Fuentes con licencia y `robots.txt`, calidad por activo, cinco motores de sentimiento comparados y validación de la señal |
 | **Backtesting** | Curvas de capital y caídas frente a SPY, QQQ, EPU y 1/N, con rebalanceos |
 | **Pantallas de apoyo** | Detalle de activo, Comparador, Historial de órdenes, Perfil, Configuración, Ayuda y Acerca de |
 
@@ -385,6 +387,23 @@ Cada push y pull request pasa por GitHub Actions: pruebas, escaneo de secretos c
 El sitio apunta a **WCAG 2.2 AA**. El **Centro de accesibilidad** (`Alt+Shift+A`) ofrece: teclado y lector de pantalla, lectura y sonificación de gráficos, preferencias visuales (tamaño de texto, alto contraste, reducir movimiento), **puntero con la cabeza o las manos** (MediaPipe, procesado solo en el navegador), **un interruptor** (barrido) y **voz**. La cámara y la voz piden consentimiento; para entender la voz, Chrome y Edge envían el audio a su propio servicio. Guía en [`docs/guia-usuario/accesibilidad.md`](docs/guia-usuario/accesibilidad.md).
 
 **Idiomas (13):** español (Perú) como fuente, English (completo) y árabe, hebreo, japonés, chino, coreano, hindi, ruso, portugués, francés, alemán y quechua (borradores generados con IA, **no revisados por hablantes**; el sitio lo indica). Se cambia en la barra superior, en Configuración o con `?lang=<etiqueta>`; hay soporte de derecha a izquierda. Detalle en [`docs/i18n/`](docs/i18n/README.md).
+
+## Tema 15: noticias, texto y clustering
+
+Agregado al sistema para el trabajo grupal del Tema 15 (Minería de Datos, FISI80). Detalle de lo desplegado y de lo que no: [`docs/MODELOS_DEL_CURSO.md`](docs/MODELOS_DEL_CURSO.md).
+
+| Misión | Qué se agregó | Contrato | Cómo regenerarlo |
+|---|---|---|---|
+| 1. Noticias | `pipeline/noticias.py`: cuatro fuentes con `robots.txt`, deduplicación por título y por coseno, calidad por activo | `data_real/11_noticias_calidad.json` | `python -m pipeline.noticias` |
+| 2. Sentimiento y señal de texto | `pipeline/texto_datos.py` y `pipeline/texto.py`: cinco motores comparados con las etiquetas de los autores y señal con encogimiento | `data_real/12_senal_texto.json` | `python -m pipeline.texto` (unos 20 minutos por FinBERT y RoBERTa) |
+| 3. Integración | `js/recomendaciones.js`: regla de cuatro señales, fuerza y prueba de permutación (2 000 barajadas, semilla 2026) | usa 05, 06, 10 y 12 | se calcula en el navegador |
+| 4. Clustering de carteras | `clustering_carteras.html` y `js/lib/clustering.js`, verificado contra scipy | `13_clustering_carteras.json` | se calcula en el navegador |
+
+Pruebas del tema: `python -m unittest pipeline.tests.test_noticias pipeline.tests.test_texto` y `node --test "tests/unit/*.test.mjs"`.
+
+Diagramas UML del tema (`.puml` y PNG): [`docs/uml/`](docs/uml/README.md). Prompts usados y su verificación: [`docs/ia/prompts/TG15_PROMPTS.md`](docs/ia/prompts/TG15_PROMPTS.md).
+
+Resultados publicados tal como salieron: AUC de la señal de texto 0,637; la prueba de permutación no encuentra efecto del texto sobre la recomendación (0 de 26 cambian, probabilidad 1,000); no hay validación prospectiva (0 días de historial); tres modelos del curso no se desplegaron y su razón está documentada.
 
 ## Limitaciones declaradas
 
